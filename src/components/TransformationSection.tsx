@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Check } from 'lucide-react';
+import pantryBinsImg from '../assets/images/pantry_bins_organizer_1796144160077.jpg';
 import { CURATION_PILLARS } from '../data/catalog';
 
 function ClutteredShelfDiagram() {
@@ -7,17 +8,17 @@ function ClutteredShelfDiagram() {
     <div className="relative flex aspect-[4/3] w-full flex-col justify-between overflow-hidden rounded-lg border border-[#1F2421]/10 bg-[#EFECE6] p-3.5">
       <div className="flex items-center justify-between text-[10px] font-semibold tracking-[0.1em] text-[#B86B4B]">
         <span>BEFORE · DEEP RENTAL SHELF</span>
-        <span className="tabular-nums text-[#1F2421]/55">UNUSED SPACE</span>
+        <span className="text-[#1F2421]/55">UNUSED SPACE</span>
       </div>
 
       {/* Self-contained architectural diagram of unorganized deep shelf */}
       <svg
         viewBox="0 0 320 175"
         role="img"
-        aria-label="Illustration of an unorganized deep shelf with bags, boxes, and containers"
+        aria-label="Diagram showing a cluttered deep shelf with half-open bags, tipped boxes, and unused vertical space"
         className="my-auto w-full"
       >
-        {/* Top wasted airspace zone */}
+        {/* Top unused airspace zone */}
         <rect
           x="14"
           y="10"
@@ -39,13 +40,22 @@ function ClutteredShelfDiagram() {
           fill="#B86B4B"
           letterSpacing="0.8"
         >
-          HARD-TO-REACH SPACE
+          UNUSED VERTICAL HEIGHT
         </text>
 
         {/* Cluttered mismatched boxes & bags on shelf */}
-        {/* Tall tilted cereal box */}
+        {/* Tall tilted box */}
         <g transform="rotate(-7 48 118)">
-          <rect x="24" y="72" width="46" height="76" rx="2" fill="#D5CFC3" stroke="#1F2421" strokeOpacity="0.25" />
+          <rect
+            x="24"
+            y="72"
+            width="46"
+            height="76"
+            rx="2"
+            fill="#D5CFC3"
+            stroke="#1F2421"
+            strokeOpacity="0.25"
+          />
           <line x1="32" y1="88" x2="62" y2="88" stroke="#1F2421" strokeOpacity="0.25" strokeWidth="2" />
           <line x1="32" y1="96" x2="54" y2="96" stroke="#1F2421" strokeOpacity="0.18" strokeWidth="2" />
         </g>
@@ -62,7 +72,17 @@ function ClutteredShelfDiagram() {
         {/* Overlapping spice bottles buried behind */}
         <rect x="138" y="108" width="20" height="40" rx="3" fill="#C9C1B3" stroke="#1F2421" strokeOpacity="0.25" />
         <rect x="154" y="114" width="22" height="34" rx="3" fill="#D8D1C5" stroke="#1F2421" strokeOpacity="0.25" />
-        <rect x="184" y="122" width="38" height="26" rx="2" fill="#CFC8BA" stroke="#1F2421" strokeOpacity="0.25" transform="rotate(6 200 135)" />
+        <rect
+          x="184"
+          y="122"
+          width="38"
+          height="26"
+          rx="2"
+          fill="#CFC8BA"
+          stroke="#1F2421"
+          strokeOpacity="0.25"
+          transform="rotate(6 200 135)"
+        />
 
         {/* Open pasta box lying sideways */}
         <rect x="232" y="102" width="64" height="46" rx="2" fill="#DCD5C7" stroke="#1F2421" strokeOpacity="0.25" />
@@ -74,7 +94,7 @@ function ClutteredShelfDiagram() {
       </svg>
 
       <p className="text-[11px] font-medium leading-snug text-[#1F2421]/75">
-        BEFORE: An unorganized deep shelf
+        BEFORE: Unorganized Deep Shelf — Hard-to-Reach Back Space
       </p>
     </div>
   );
@@ -95,10 +115,10 @@ export function TransformationSection() {
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-semibold tracking-[0.12em] text-[#B86B4B]">
-                  A SIMPLE WEEKEND RESET
+                  WEEKEND SHELF RESET
                 </span>
-                <span className="text-xs font-semibold tabular-nums text-[#2D4F3E]">
-                  More usable shelf space
+                <span className="text-xs font-semibold text-[#2D4F3E]">
+                  Clear Visual Zoning
                 </span>
               </div>
 
@@ -113,18 +133,19 @@ export function TransformationSection() {
 
               <div className="flex flex-col justify-between overflow-hidden rounded-lg border border-[#2D4F3E]/25 bg-[#EFECE6] p-3.5">
                 <div className="flex items-center justify-between text-[10px] font-semibold tracking-[0.1em] text-[#2D4F3E]">
-                  <span>AFTER · ORGANIZED PANTRY</span>
-                  <span className="tabular-nums">MORE USABLE SPACE</span>
+                  <span>AFTER · PANTRY RESET</span>
+                  <span>STACKABLE ZONES</span>
                 </div>
 
-                <div className="my-2 relative aspect-[4/3] w-full overflow-hidden rounded-md bg-[#E6E1D7]">
+                <div className="relative my-2 aspect-[4/3] w-full overflow-hidden rounded-md bg-[#E6E1D7]">
                   {!imgFailed ? (
                     <img
-                      src="/src/assets/images/pantry_bins_organizer_1796144160077.jpg"
-                      alt="Organized white oak kitchen shelf with labeled stackable airtight containers for oats, pasta, lentils, and almonds"
+                      src={pantryBinsImg}
+                      alt="Organized white oak kitchen shelf with labeled stackable airtight containers holding oats, pasta, lentils, and almonds"
+                      width={1200}
+                      height={896}
                       loading="lazy"
                       decoding="async"
-                      referrerPolicy="no-referrer"
                       onError={() => setImgFailed(true)}
                       className="aspect-[4/3] h-full w-full object-cover"
                     />
@@ -138,14 +159,14 @@ export function TransformationSection() {
                 </div>
 
                 <p className="text-[11px] font-medium leading-snug text-[#1F2421]/80">
-                  AFTER: 15-Minute Starlit Home Reset — More usable shelf space
+                  AFTER: Starlit Home Reset — Visible, Stackable Storage
                 </p>
               </div>
             </div>
 
             <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#1F2421]/10 pt-3.5 text-xs text-[#1F2421]/65">
               <span>Featured tools: Stackable Pantry Bins + 2027 Reset Blueprint</span>
-              <span className="font-semibold tabular-nums text-[#2D4F3E]">Easy-to-follow setup</span>
+              <span className="font-semibold text-[#2D4F3E]">Modular setup</span>
             </div>
           </div>
 
@@ -161,7 +182,8 @@ export function TransformationSection() {
               How We Select Every Item on @starlithome
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-[#1F2421]/75 sm:text-base">
-              We never publish endless 80-item link dumps. We focus on compact footprints, useful everyday details, and designs that bring warmth to a space. Product specifications and availability can change, so always confirm them with the retailer.
+              Instead of overwhelming 80-item link lists, every organizer, neutral home accent, and
+              printable set is chosen around three practical standards.
             </p>
 
             <div className="mt-7 space-y-5">

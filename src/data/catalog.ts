@@ -1,19 +1,29 @@
 /**
  * STARLIT HOME — PRODUCT & DIGITAL CATALOG (Q1 2027 EVERGREEN)
  * ============================================================
- * Outbound Link Instructions:
- * 1. Physical Picks (`affiliateUrl`):
- *    Replace placeholder URLs with your Amazon Associates SiteStripe short links,
- *    e.g. `https://amzn.to/3AbCdEf`
+ * Outbound Link Audit & Manual Replacement Checklist:
+ * 1. Physical Picks (`affiliateUrl` — flagged `needsDirectProductUrl: true`):
+ *    Currently these use Amazon search-result fallback URLs (`amazon.com/s?k=...`)
+ *    because verified direct ASIN product URLs have not been supplied yet.
+ *    Replace each `affiliateUrl` with your verified Amazon Associates SiteStripe
+ *    direct product link (e.g. `https://amzn.to/3AbCdEf` or `https://www.amazon.com/dp/ASIN?tag=starlithome-20`)
+ *    and set `needsDirectProductUrl: false`.
  * 2. Digital Downloads (`gumroadUrl`):
- *    Replace placeholder URLs with direct Gumroad checkout links using `?wanted=true`,
- *    e.g. `https://starlithome.gumroad.com/l/home-reset-blueprint?wanted=true`
+ *    Verify each Gumroad product permalink matches your published listing
+ *    (e.g. `https://starlithome.gumroad.com/l/home-reset-blueprint?wanted=true`).
  *
  * Pinterest Deep-Linking (`?pick=<slug>` & `?cat=<category>` & `?admin=1`):
  * - Spotlight a specific product: `/?pick=pantry-bins`
  * - Filter by category tab:       `/?cat=kitchen` | `/?cat=reset` | `/?cat=printables`
  * - Show copy-link pins always:   `/?admin=1`
  */
+
+import bambooDrawerImg from '../assets/images/bamboo_drawer_organizer_1796478664920.jpg';
+import glassSpiceJarsImg from '../assets/images/glass_spice_jars_1796478663218.jpg';
+import linenLampImg from '../assets/images/linen_pleated_lamp_1796478662288.jpg';
+import magneticSpiceRackImg from '../assets/images/magnetic_spice_rack_1796144165300.jpg';
+import pantryBinsImg from '../assets/images/pantry_bins_organizer_1796144160077.jpg';
+import undersinkOrganizerImg from '../assets/images/undersink_pullout_organizer_1796144161163.jpg';
 
 export type FilterCategory = 'all' | 'kitchen' | 'reset' | 'printables';
 
@@ -29,6 +39,8 @@ export interface PhysicalPick {
   image: string;
   imageAlt: string;
   affiliateUrl: string;
+  /** True when destination is a search fallback pending a verified direct product/ASIN link */
+  needsDirectProductUrl: boolean;
 }
 
 export interface DigitalProduct {
@@ -86,7 +98,7 @@ export const PAIN_POINTS: PainPoint[] = [
     number: '03',
     title: 'Harsh Lighting & Visual Clutter',
     description:
-      'Love the calm, architectural neutral look, but feel stuck with cold apartment lighting and mismatched storage.',
+      'Want a calm, cohesive neutral home without cold overhead lighting and mismatched storage.',
   },
 ];
 
@@ -97,12 +109,15 @@ export const PHYSICAL_PICKS: PhysicalPick[] = [
     title: '3-Tier Bamboo Drawer Organizer',
     category: 'kitchen',
     categoryLabel: 'Small Kitchen',
-    badge: 'Drawer Organization',
-    benefit: 'Transforms messy utensil drawers into custom compartments in seconds.',
-    spec: 'View details on retailer site',
-    image: '/src/assets/images/bamboo_drawer_organizer_1796478664920.jpg',
-    imageAlt: 'Pulled-out kitchen drawer fitted with a 3-tier natural bamboo utensil organizer',
-    affiliateUrl: 'https://www.amazon.com/s?k=3+tier+bamboo+kitchen+drawer+organizer&tag=starlithome-20',
+    badge: 'Drawer Storage',
+    benefit: 'Divides tangled utensils and prep tools into neat, tiered compartments.',
+    spec: 'Natural Bamboo · Expandable 3-Tier',
+    image: bambooDrawerImg,
+    imageAlt:
+      'Pulled-out cream kitchen drawer fitted with a 3-tier natural bamboo utensil organizer holding wooden spoons and measuring tools',
+    affiliateUrl:
+      'https://www.amazon.com/s?k=3+tier+bamboo+kitchen+drawer+organizer&tag=starlithome-20',
+    needsDirectProductUrl: true,
   },
   {
     id: 'linen-pleated-lamp',
@@ -110,12 +125,14 @@ export const PHYSICAL_PICKS: PhysicalPick[] = [
     title: 'Warm Linen Pleated Table Lamp',
     category: 'reset',
     categoryLabel: 'Home Reset',
-    badge: 'Cozy Glow',
-    benefit: 'Adds soft architectural warmth to dark apartment corners and nightstands.',
-    spec: 'View details on retailer site',
-    image: '/src/assets/images/linen_pleated_lamp_1796478662288.jpg',
-    imageAlt: 'Warm pleated cream linen table lamp with textured ceramic base glowing on an oak console table',
+    badge: 'Ambient Lighting',
+    benefit: 'Brings soft, diffused warmth to dim corners, consoles, and nightstands.',
+    spec: 'Textured Ceramic Base · Pleated Linen Shade',
+    image: linenLampImg,
+    imageAlt:
+      'Pleated warm cream linen table lamp with a textured ceramic base glowing on an oak console table',
     affiliateUrl: 'https://www.amazon.com/s?k=pleated+linen+ceramic+table+lamp&tag=starlithome-20',
+    needsDirectProductUrl: true,
   },
   {
     id: 'glass-spice-jars',
@@ -123,12 +140,15 @@ export const PHYSICAL_PICKS: PhysicalPick[] = [
     title: 'Airtight Glass Spice Jar Set (24 Pack)',
     category: 'kitchen',
     categoryLabel: 'Small Kitchen',
-    badge: 'Pantry Essential',
-    benefit: 'Includes minimalist waterproof pantry labels for instant countertop cohesion.',
-    spec: 'View details on retailer site',
-    image: '/src/assets/images/glass_spice_jars_1796478663218.jpg',
-    imageAlt: 'Square airtight glass spice jars with bamboo lids and minimalist cream waterproof labels on an oak tray',
-    affiliateUrl: 'https://www.amazon.com/s?k=airtight+glass+spice+jars+24+pack+bamboo+lids+labels&tag=starlithome-20',
+    badge: 'Pantry Cohesion',
+    benefit: 'Includes matching bamboo-lid jars and minimalist labels for uniform spice storage.',
+    spec: '24 Glass Jars · Bamboo Lids & Labels',
+    image: glassSpiceJarsImg,
+    imageAlt:
+      'Square airtight glass spice jars with natural bamboo lids and minimalist cream labels arranged on an oak tray',
+    affiliateUrl:
+      'https://www.amazon.com/s?k=airtight+glass+spice+jars+24+pack+bamboo+lids+labels&tag=starlithome-20',
+    needsDirectProductUrl: true,
   },
   {
     id: 'pantry-bins',
@@ -137,11 +157,14 @@ export const PHYSICAL_PICKS: PhysicalPick[] = [
     category: 'kitchen',
     categoryLabel: 'Small Kitchen',
     badge: 'Space Saver',
-    benefit: 'Makes better use of shelf height and keeps pantry staples easier to see.',
-    spec: 'View details on retailer site',
-    image: '/src/assets/images/pantry_bins_organizer_1796144160077.jpg',
-    imageAlt: 'Clear stackable airtight pantry bins neatly labeled on white oak kitchen shelving',
-    affiliateUrl: 'https://www.amazon.com/s?k=stackable+airtight+pantry+storage+containers&tag=starlithome-20',
+    benefit: 'Stacks cleanly to make use of tall shelf gaps while keeping dry staples visible.',
+    spec: 'Clear Stackable Bins · Airtight Lids',
+    image: pantryBinsImg,
+    imageAlt:
+      'Clear stackable airtight pantry bins neatly labeled with oats, pasta, lentils, and almonds on white oak kitchen shelving',
+    affiliateUrl:
+      'https://www.amazon.com/s?k=stackable+airtight+pantry+storage+containers&tag=starlithome-20',
+    needsDirectProductUrl: true,
   },
   {
     id: 'undersink-pullout',
@@ -149,12 +172,15 @@ export const PHYSICAL_PICKS: PhysicalPick[] = [
     title: '2-Tier Under-Sink Pull-Out',
     category: 'kitchen',
     categoryLabel: 'Small Kitchen',
-    badge: 'Cabinet Organizer',
-    benefit: 'Glides cleanly around plumbing so nothing disappears in back.',
-    spec: 'View details on retailer site',
-    image: '/src/assets/images/undersink_pullout_organizer_1796144161163.jpg',
-    imageAlt: 'Matte black 2-tier sliding under-sink cabinet organizer holding amber glass soap bottles and brushes',
-    affiliateUrl: 'https://www.amazon.com/s?k=2+tier+under+sink+pull+out+organizer&tag=starlithome-20',
+    badge: 'Cabinet Access',
+    benefit: 'Slides out smoothly around sink plumbing so back-of-cabinet items stay reachable.',
+    spec: 'Matte Steel Frame · 2-Tier Sliding',
+    image: undersinkOrganizerImg,
+    imageAlt:
+      'Matte black 2-tier sliding under-sink cabinet organizer holding amber glass soap bottles, brushes, and folded linens',
+    affiliateUrl:
+      'https://www.amazon.com/s?k=2+tier+under+sink+pull+out+organizer&tag=starlithome-20',
+    needsDirectProductUrl: true,
   },
   {
     id: 'magnetic-spice-rack',
@@ -163,11 +189,14 @@ export const PHYSICAL_PICKS: PhysicalPick[] = [
     category: 'kitchen',
     categoryLabel: 'Small Kitchen',
     badge: 'Space Saver',
-    benefit: 'Frees an entire cabinet shelf by mounting cleanly to your fridge.',
-    spec: 'View details on retailer site',
-    image: '/src/assets/images/magnetic_spice_rack_1796144165300.jpg',
-    imageAlt: 'Two matte black magnetic spice shelves mounted on a stainless steel refrigerator with labeled glass spice jars',
-    affiliateUrl: 'https://www.amazon.com/s?k=magnetic+spice+rack+organizer+for+refrigerator&tag=starlithome-20',
+    benefit: 'Mounts magnetically to the side of your fridge to keep everyday spices close at hand.',
+    spec: 'Powder-Coated Steel · Magnetic Mount',
+    image: magneticSpiceRackImg,
+    imageAlt:
+      'Two matte black magnetic spice shelves mounted on a stainless steel refrigerator holding labeled glass spice jars',
+    affiliateUrl:
+      'https://www.amazon.com/s?k=magnetic+spice+rack+organizer+for+refrigerator&tag=starlithome-20',
+    needsDirectProductUrl: true,
   },
 ];
 
@@ -180,11 +209,15 @@ export const DIGITAL_PRODUCTS: DigitalProduct[] = [
     price: '$7',
     format: 'Instant ZIP Download',
     description:
-      'Includes 5 print ratios (2:3, 3:4, 4:5, 11x14, A4) at 300 DPI. Print at home or local shop today.',
-    ctaLabel: 'Download Instant Bundle →',
+      'Includes 5 print ratios (2:3, 3:4, 4:5, 11×14, and ISO A4) at 300 DPI for US, UK, CA, and AU frame sizes.',
+    ctaLabel: 'Get Instant Bundle — $7 →',
     gumroadUrl: 'https://starlithome.gumroad.com/l/vintage-botanical-prints?wanted=true',
     artworkType: 'botanical-prints',
-    highlights: ['6 archival botanical ink & herbarium studies', '300 DPI crisp print quality', '5 frame ratios included'],
+    highlights: [
+      '6 original botanical herbarium studies',
+      '300 DPI print-ready files',
+      'US, UK, CA & AU frame ratios (incl. A4)',
+    ],
   },
   {
     id: 'home-reset-blueprint',
@@ -194,11 +227,15 @@ export const DIGITAL_PRODUCTS: DigitalProduct[] = [
     price: '$5',
     format: '12-Page Printable PDF',
     description:
-      'Zone-by-zone declutter checklist, container sizing chart, and pantry inventory labels.',
-    ctaLabel: 'Get the Blueprint →',
+      'Zone-by-zone declutter checklist, container sizing chart, and printable pantry inventory labels.',
+    ctaLabel: 'Get the Blueprint — $5 →',
     gumroadUrl: 'https://starlithome.gumroad.com/l/home-reset-blueprint?wanted=true',
     artworkType: 'pantry-blueprint',
-    highlights: ['Zone-by-zone reset map', 'Exact bin sizing chart', '36 minimalist pantry labels'],
+    highlights: [
+      'Zone-by-zone reset map',
+      'Container sizing reference chart',
+      '36 minimalist pantry labels',
+    ],
   },
   {
     id: 'gallery-wall-guide',
@@ -208,26 +245,30 @@ export const DIGITAL_PRODUCTS: DigitalProduct[] = [
     price: '$6',
     format: 'Printable Templates',
     description:
-      'Exact measurement templates for damage-free Command strip hanging over sofas and beds.',
-    ctaLabel: 'Download Guide →',
+      'Measured spacing templates for hanging frames over sofas and beds using removable adhesive strips.',
+    ctaLabel: 'Get Layout Guide — $6 →',
     gumroadUrl: 'https://starlithome.gumroad.com/l/gallery-wall-guide?wanted=true',
     artworkType: 'gallery-guide',
-    highlights: ['Zero-drill spacing guides', 'Sofa & bed proportion charts', 'Frame size pairing key'],
+    highlights: [
+      'Zero-drill spacing templates',
+      'Sofa & bed proportion charts',
+      'Frame size pairing key',
+    ],
   },
 ];
 
 export const CURATION_PILLARS: CurationPillar[] = [
   {
     title: 'Compact Footprint First',
-    detail: 'Built for real apartments, small kitchens, and busy homes.',
+    detail: 'Selected for real apartments, small kitchens, and narrower shelving.',
   },
   {
-    title: 'Practicality over hype',
-    detail: 'We highlight useful features and encourage you to check current product details before buying.',
+    title: 'Practical Material Focus',
+    detail: 'Prioritizes simple, durable finishes like bamboo, glass, linen, and steel.',
   },
   {
-    title: 'Zero-Wait Digital Option',
-    detail: 'Printable artwork you can download after checkout and print when convenient.',
+    title: 'Instant Digital Options',
+    detail: 'Original printable art and guides formatted for both US and international A4 frames.',
   },
 ];
 
@@ -236,24 +277,24 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'printables-how',
     question: 'How do the printable wall art downloads work?',
     answer:
-      'Immediately after checkout on Gumroad, you receive a high-resolution 300 DPI file pack in 5 standard frame sizes. Print at home, Staples, Walgreens, or any local print shop.',
+      'Immediately after checkout on Gumroad, you receive high-resolution 300 DPI digital files in 5 standard ratios (2:3, 3:4, 4:5, 11×14, and ISO A4) ready to print at home or at a local print shop in the US, UK, Canada, or Australia.',
   },
   {
     id: 'shipping-origin',
     question: 'Where do physical home & kitchen items ship from?',
     answer:
-      'Physical product links open Amazon, where you can review current pricing, availability, delivery options, seller information, and return terms before purchasing.',
+      'Physical picks are third-party products sold on Amazon. Clicking an affiliate link opens Amazon in a new tab where current pricing, regional availability, shipping speed, buyer reviews, and return eligibility are displayed directly on the listing.',
   },
   {
     id: 'renter-friendly',
-    question: 'Are these renter-friendly?',
+    question: 'Are these picks renter-friendly?',
     answer:
-      'Yes. Our wall art guides and kitchen organizers focus on zero-drill, removable, and compact solutions.',
+      'Yes. Our printable layout guides and kitchen organizers emphasize removable, non-invasive, and compact storage setups suited to rentals.',
   },
   {
     id: 'find-pin-product',
-    question: 'Where can I find the exact product from a Pinterest pin?',
+    question: 'Where can I find the exact item from a Pinterest pin?',
     answer:
-      'Use the category filter tabs above or tap the matching pin card—all featured pin collections live right here.',
+      'Use the category filter tabs above or open the pin URL directly—if you arrived from a specific pin link, the matching product appears in the spotlight box at the top of the edit.',
   },
 ];

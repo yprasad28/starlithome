@@ -149,7 +149,7 @@ export default function App() {
       </main>
 
       {/* R — Reinforce & Mandatory FTC Disclosure */}
-      <Footer />
+      <Footer onSelectCategory={handleSelectCategory} />
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, ExternalLink, RotateCcw } from 'lucide-react';
+import { Check, ExternalLink, Info, RotateCcw } from 'lucide-react';
 import {
   DIGITAL_PRODUCTS,
   FILTER_TABS,
@@ -37,9 +37,10 @@ function PhysicalPickCard({
           <img
             src={pick.image}
             alt={pick.imageAlt}
+            width={1200}
+            height={896}
             loading="lazy"
             decoding="async"
-            referrerPolicy="no-referrer"
             onError={() => setImgFailed(true)}
             className="aspect-[4/3] h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
           />
@@ -66,7 +67,7 @@ function PhysicalPickCard({
 
         <p className="mt-1.5 flex-1 text-sm leading-relaxed text-[#1F2421]/75">{pick.benefit}</p>
 
-        <div className="mt-4 flex items-center justify-between border-t border-[#1F2421]/10 pt-3.5 text-xs font-medium tabular-nums text-[#1F2421]/70">
+        <div className="mt-4 flex items-center justify-between border-t border-[#1F2421]/10 pt-3.5 text-xs font-medium text-[#1F2421]/70">
           <span>{pick.spec}</span>
         </div>
 
@@ -74,9 +75,10 @@ function PhysicalPickCard({
           href={pick.affiliateUrl}
           target="_blank"
           rel="noopener noreferrer sponsored"
+          aria-label={`View ${pick.title} on Amazon (opens in a new tab)`}
           className="mt-3.5 inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-[#2D4F3E] px-4 py-2.5 text-sm font-semibold text-[#FAF8F5] transition-colors duration-150 hover:bg-[#233F31] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D4F3E]"
         >
-          <span>Check Price on Amazon →</span>
+          <span>View on Amazon →</span>
         </a>
       </div>
     </article>
@@ -110,14 +112,14 @@ function PinSpotlightBanner({
             AS SEEN IN YOUR PINTEREST PIN
           </p>
           <p className="mt-0.5 text-sm text-[#1F2421]/75">
-            A closer look at the item featured in your pin.
+            Direct match from your Pinterest pin.
           </p>
         </div>
 
         <button
           type="button"
           onClick={onClearPick}
-          className="inline-flex min-h-[40px] shrink-0 cursor-pointer items-center justify-center gap-1.5 self-start whitespace-nowrap rounded-lg border border-[#1F2421]/20 bg-[#FAF8F5] px-3.5 py-2 text-xs font-semibold text-[#1F2421] transition-colors hover:border-[#1F2421]/40 hover:bg-[#FAF8F5]/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D4F3E] sm:self-auto"
+          className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center justify-center gap-1.5 self-start whitespace-nowrap rounded-lg border border-[#1F2421]/20 bg-[#FAF8F5] px-3.5 py-2 text-xs font-semibold text-[#1F2421] transition-colors hover:border-[#1F2421]/40 hover:bg-[#FAF8F5]/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D4F3E] sm:self-auto"
         >
           <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Show All Curated Picks</span>
@@ -136,8 +138,9 @@ function PinSpotlightBanner({
               <img
                 src={physicalMatch.image}
                 alt={physicalMatch.imageAlt}
+                width={1200}
+                height={896}
                 decoding="async"
-                referrerPolicy="no-referrer"
                 onError={() => setImgFailed(true)}
                 className="aspect-[4/3] h-full w-full object-cover"
               />
@@ -160,27 +163,31 @@ function PinSpotlightBanner({
               <span aria-hidden="true" className="text-[#1F2421]/30">
                 •
               </span>
-              <span className="tabular-nums text-[#2D4F3E]">{physicalMatch.spec}</span>
+              <span className="text-[#2D4F3E]">{physicalMatch.spec}</span>
             </div>
 
-            <h3 className="mt-2 font-editorial text-2xl font-semibold leading-snug text-[#1F2421] sm:text-3xl">
+            <h2 className="mt-2 font-editorial text-2xl font-semibold leading-snug text-[#1F2421] sm:text-3xl">
               {physicalMatch.title}
-            </h3>
+            </h2>
 
             <p className="mt-2.5 text-sm leading-relaxed text-[#1F2421]/80 sm:text-base">
               {physicalMatch.benefit}
             </p>
 
-            <div className="mt-6">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
               <a
                 href={physicalMatch.affiliateUrl}
                 target="_blank"
                 rel="noopener noreferrer sponsored"
+                aria-label={`View ${physicalMatch.title} on Amazon (opens in a new tab)`}
                 className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#2D4F3E] px-6 py-3 text-sm font-semibold text-[#FAF8F5] shadow-sm transition-colors duration-150 hover:bg-[#233F31] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D4F3E] sm:w-auto sm:text-[15px]"
               >
-                <span>Check Price on Amazon →</span>
+                <span>View on Amazon →</span>
                 <ExternalLink className="h-4 w-4 opacity-85" aria-hidden="true" />
               </a>
+              <span className="text-xs text-[#1F2421]/65">
+                Affiliate link · Third-party listing on Amazon
+              </span>
             </div>
           </div>
         </div>
@@ -206,9 +213,9 @@ function PinSpotlightBanner({
               <span className="text-[#2D4F3E]">{digitalMatch.format}</span>
             </div>
 
-            <h3 className="mt-2 font-editorial text-2xl font-semibold leading-snug text-[#1F2421] sm:text-3xl">
+            <h2 className="mt-2 font-editorial text-2xl font-semibold leading-snug text-[#1F2421] sm:text-3xl">
               {digitalMatch.title}
-            </h3>
+            </h2>
 
             <p className="mt-2.5 text-sm leading-relaxed text-[#1F2421]/80 sm:text-base">
               {digitalMatch.description}
@@ -227,7 +234,7 @@ function PinSpotlightBanner({
               <a
                 href={digitalMatch.gumroadUrl}
                 target="_blank"
-                rel="noopener noreferrer sponsored"
+                rel="noopener noreferrer"
                 className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#2D4F3E] px-6 py-3 text-sm font-semibold text-[#FAF8F5] shadow-sm transition-colors duration-150 hover:bg-[#233F31] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D4F3E] sm:w-auto sm:text-[15px]"
               >
                 <span>{digitalMatch.ctaLabel}</span>
@@ -251,14 +258,17 @@ export function ProductShowcase({
   const normalizedPick = selectedPickSlug?.toLowerCase() ?? null;
   const physicalMatch = normalizedPick
     ? PHYSICAL_PICKS.find(
-        (item) => item.slug.toLowerCase() === normalizedPick || item.id.toLowerCase() === normalizedPick
+        (item) =>
+          item.slug.toLowerCase() === normalizedPick || item.id.toLowerCase() === normalizedPick
       )
     : undefined;
-  const digitalMatch = normalizedPick && !physicalMatch
-    ? DIGITAL_PRODUCTS.find(
-        (item) => item.slug.toLowerCase() === normalizedPick || item.id.toLowerCase() === normalizedPick
-      )
-    : undefined;
+  const digitalMatch =
+    normalizedPick && !physicalMatch
+      ? DIGITAL_PRODUCTS.find(
+          (item) =>
+            item.slug.toLowerCase() === normalizedPick || item.id.toLowerCase() === normalizedPick
+        )
+      : undefined;
 
   const filteredPhysical =
     activeCategory === 'all'
@@ -282,7 +292,11 @@ export function ProductShowcase({
   };
 
   return (
-    <section id="picks" aria-labelledby="picks-heading" className="bg-[#FAF8F5] py-16 sm:py-24">
+    <section
+      id="picks"
+      aria-labelledby="picks-heading"
+      className="scroll-mt-20 bg-[#FAF8F5] py-16 sm:py-24"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Pinterest Pin Deep-Link Spotlight Banner */}
         <PinSpotlightBanner
@@ -321,7 +335,7 @@ export function ProductShowcase({
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => onCategoryChange(tab.id)}
-                  className={`inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg px-3.5 py-2 text-xs font-semibold transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D4F3E] sm:text-sm ${
+                  className={`inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg px-3.5 py-2 text-xs font-semibold transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D4F3E] sm:min-h-[40px] sm:text-sm ${
                     isActive
                       ? 'bg-[#2D4F3E] text-[#FAF8F5] shadow-sm'
                       : 'text-[#1F2421]/75 hover:bg-[#FAF8F5]/70 hover:text-[#1F2421]'
@@ -341,24 +355,32 @@ export function ProductShowcase({
           </div>
         </div>
 
-        {/* TIER 1: Curated physical home picks */}
+        {/* TIER 1: Curated Third-Party Home & Kitchen Finds */}
         {filteredPhysical.length > 0 && (
           <div className="mt-12">
             <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-baseline">
               <div>
                 <h3 className="font-editorial text-2xl font-semibold text-[#1F2421] sm:text-[1.75rem]">
-                  Practical Home &amp; Kitchen Finds
+                  Curated Home &amp; Kitchen Finds (Amazon Affiliate Links)
                 </h3>
                 <p className="mt-1 text-sm text-[#1F2421]/65">
-                  Explore useful finds for compact spaces. Check the retailer page for current pricing, availability, specifications, and reviews.
-                </p>
-                <p className="mt-2 max-w-2xl text-xs leading-relaxed text-[#1F2421]/55">
-                  Some links are affiliate links. Starlit Home may earn a commission if you purchase, at no extra cost to you.
+                  Third-party products selected for compact footprints, neutral finishes, and
+                  everyday storage.
                 </p>
               </div>
               <span className="shrink-0 text-xs font-medium tabular-nums text-[#1F2421]/55">
                 Showing {filteredPhysical.length} of {PHYSICAL_PICKS.length} items
               </span>
+            </div>
+
+            {/* Inline Affiliate Disclosure Near Outbound Recommendations */}
+            <div className="mt-4 flex items-start gap-2.5 rounded-lg border border-[#1F2421]/10 bg-[#EFECE6]/75 px-3.5 py-2.5 text-xs leading-relaxed text-[#1F2421]/75">
+              <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#2D4F3E]" aria-hidden="true" />
+              <p>
+                Affiliate note: Links below lead to third-party listings on Amazon. As an Amazon
+                Associate, Starlit Home may earn a small commission from qualifying purchases at no
+                extra cost to you.
+              </p>
             </div>
 
             <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
@@ -375,8 +397,8 @@ export function ProductShowcase({
             id="printables"
             className={
               filteredPhysical.length > 0
-                ? 'mt-16 border-t border-[#1F2421]/10 pt-14 sm:mt-20 sm:pt-16'
-                : 'mt-12'
+                ? 'mt-16 scroll-mt-20 border-t border-[#1F2421]/10 pt-14 sm:mt-20 sm:pt-16'
+                : 'mt-12 scroll-mt-20'
             }
           >
             <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-baseline">
@@ -388,7 +410,8 @@ export function ProductShowcase({
                   Instant Printable Wall Art &amp; Planners (Digital Downloads)
                 </h3>
                 <p className="mt-1 text-sm text-[#1F2421]/65">
-                  Download immediately after checkout—frame at home or print at any local shop today.
+                  Original digital files created by Starlit Home—download immediately and print at
+                  home or locally.
                 </p>
               </div>
               <span className="shrink-0 text-xs font-medium tabular-nums text-[#1F2421]/55">
@@ -403,7 +426,9 @@ export function ProductShowcase({
                   <article
                     key={product.id}
                     className={`group flex flex-col overflow-hidden rounded-xl border border-[#1F2421]/10 bg-[#EFECE6] p-5 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#1F2421]/20 sm:p-6 ${
-                      isSpotlight ? 'lg:col-span-2 lg:grid lg:grid-cols-12 lg:items-center lg:gap-8' : ''
+                      isSpotlight
+                        ? 'lg:col-span-2 lg:grid lg:grid-cols-12 lg:items-center lg:gap-8'
+                        : ''
                     }`}
                   >
                     <div className={isSpotlight ? 'lg:col-span-5' : ''}>
@@ -440,7 +465,10 @@ export function ProductShowcase({
                         <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-xs font-medium text-[#1F2421]/70">
                           {product.highlights.map((highlight) => (
                             <li key={highlight} className="flex items-center gap-1.5">
-                              <Check className="h-3.5 w-3.5 shrink-0 text-[#2D4F3E]" aria-hidden="true" />
+                              <Check
+                                className="h-3.5 w-3.5 shrink-0 text-[#2D4F3E]"
+                                aria-hidden="true"
+                              />
                               <span>{highlight}</span>
                             </li>
                           ))}
@@ -451,7 +479,7 @@ export function ProductShowcase({
                         <a
                           href={product.gumroadUrl}
                           target="_blank"
-                          rel="noopener noreferrer sponsored"
+                          rel="noopener noreferrer"
                           className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#2D4F3E] px-5 py-2.5 text-sm font-semibold text-[#FAF8F5] transition-colors duration-150 hover:bg-[#233F31] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D4F3E] sm:w-auto"
                         >
                           <span>{product.ctaLabel}</span>
