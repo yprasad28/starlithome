@@ -1,0 +1,195 @@
+import { useState } from 'react';
+import { Check } from 'lucide-react';
+import { CURATION_PILLARS } from '../data/catalog';
+
+function ClutteredShelfDiagram() {
+  return (
+    <div className="relative flex aspect-[4/3] w-full flex-col justify-between overflow-hidden rounded-lg border border-[#1F2421]/10 bg-[#EFECE6] p-3.5">
+      <div className="flex items-center justify-between text-[10px] font-semibold tracking-[0.1em] text-[#B86B4B]">
+        <span>BEFORE · DEEP RENTAL SHELF</span>
+        <span className="tabular-nums text-[#1F2421]/55">UNUSED SPACE</span>
+      </div>
+
+      {/* Self-contained architectural diagram of unorganized deep shelf */}
+      <svg
+        viewBox="0 0 320 175"
+        role="img"
+        aria-label="Illustration of an unorganized deep shelf with bags, boxes, and containers"
+        className="my-auto w-full"
+      >
+        {/* Top wasted airspace zone */}
+        <rect
+          x="14"
+          y="10"
+          width="292"
+          height="52"
+          rx="4"
+          fill="#FAF8F5"
+          fillOpacity="0.6"
+          stroke="#B86B4B"
+          strokeWidth="1.2"
+          strokeDasharray="4 3"
+        />
+        <text
+          x="160"
+          y="40"
+          textAnchor="middle"
+          fontSize="11"
+          fontWeight="600"
+          fill="#B86B4B"
+          letterSpacing="0.8"
+        >
+          HARD-TO-REACH SPACE
+        </text>
+
+        {/* Cluttered mismatched boxes & bags on shelf */}
+        {/* Tall tilted cereal box */}
+        <g transform="rotate(-7 48 118)">
+          <rect x="24" y="72" width="46" height="76" rx="2" fill="#D5CFC3" stroke="#1F2421" strokeOpacity="0.25" />
+          <line x1="32" y1="88" x2="62" y2="88" stroke="#1F2421" strokeOpacity="0.25" strokeWidth="2" />
+          <line x1="32" y1="96" x2="54" y2="96" stroke="#1F2421" strokeOpacity="0.18" strokeWidth="2" />
+        </g>
+
+        {/* Slumped open flour bag */}
+        <path
+          d="M84 148 L90 98 Q106 88 122 98 L128 148 Z"
+          fill="#DFD8CA"
+          stroke="#1F2421"
+          strokeOpacity="0.25"
+        />
+        <path d="M96 96 L104 86 L116 95" fill="none" stroke="#B86B4B" strokeWidth="1.5" />
+
+        {/* Overlapping spice bottles buried behind */}
+        <rect x="138" y="108" width="20" height="40" rx="3" fill="#C9C1B3" stroke="#1F2421" strokeOpacity="0.25" />
+        <rect x="154" y="114" width="22" height="34" rx="3" fill="#D8D1C5" stroke="#1F2421" strokeOpacity="0.25" />
+        <rect x="184" y="122" width="38" height="26" rx="2" fill="#CFC8BA" stroke="#1F2421" strokeOpacity="0.25" transform="rotate(6 200 135)" />
+
+        {/* Open pasta box lying sideways */}
+        <rect x="232" y="102" width="64" height="46" rx="2" fill="#DCD5C7" stroke="#1F2421" strokeOpacity="0.25" />
+        <line x1="242" y1="118" x2="284" y2="118" stroke="#1F2421" strokeOpacity="0.2" strokeWidth="2" />
+        <line x1="242" y1="126" x2="272" y2="126" stroke="#1F2421" strokeOpacity="0.15" strokeWidth="2" />
+
+        {/* Oak Shelf Plank */}
+        <rect x="8" y="148" width="304" height="10" rx="2" fill="#C3B29B" />
+      </svg>
+
+      <p className="text-[11px] font-medium leading-snug text-[#1F2421]/75">
+        BEFORE: An unorganized deep shelf
+      </p>
+    </div>
+  );
+}
+
+export function TransformationSection() {
+  const [imgFailed, setImgFailed] = useState(false);
+
+  return (
+    <section
+      aria-labelledby="curation-heading"
+      className="border-y border-[#1F2421]/10 bg-[#EFECE6] py-16 sm:py-24"
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-12">
+          {/* Left: Side-by-Side Before / After Comparison Card */}
+          <div className="flex flex-col justify-between rounded-xl border border-[#1F2421]/10 bg-[#FAF8F5] p-5 sm:p-6 lg:col-span-6">
+            <div>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-semibold tracking-[0.12em] text-[#B86B4B]">
+                  A SIMPLE WEEKEND RESET
+                </span>
+                <span className="text-xs font-semibold tabular-nums text-[#2D4F3E]">
+                  More usable shelf space
+                </span>
+              </div>
+
+              <h3 className="mt-2 font-editorial text-xl font-semibold leading-snug text-[#1F2421] sm:text-2xl">
+                Cluttered Shelf → Calm, Functional Zone
+              </h3>
+            </div>
+
+            {/* Side-by-Side Before SVG Card & After Local Photo */}
+            <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <ClutteredShelfDiagram />
+
+              <div className="flex flex-col justify-between overflow-hidden rounded-lg border border-[#2D4F3E]/25 bg-[#EFECE6] p-3.5">
+                <div className="flex items-center justify-between text-[10px] font-semibold tracking-[0.1em] text-[#2D4F3E]">
+                  <span>AFTER · ORGANIZED PANTRY</span>
+                  <span className="tabular-nums">MORE USABLE SPACE</span>
+                </div>
+
+                <div className="my-2 relative aspect-[4/3] w-full overflow-hidden rounded-md bg-[#E6E1D7]">
+                  {!imgFailed ? (
+                    <img
+                      src="/src/assets/images/pantry_bins_organizer_1796144160077.jpg"
+                      alt="Organized white oak kitchen shelf with labeled stackable airtight containers for oats, pasta, lentils, and almonds"
+                      loading="lazy"
+                      decoding="async"
+                      referrerPolicy="no-referrer"
+                      onError={() => setImgFailed(true)}
+                      className="aspect-[4/3] h-full w-full object-cover"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center bg-[#E6E1D7] p-4 text-center">
+                      <span className="font-editorial text-sm text-[#1F2421]">
+                        Calm, Functional Pantry Zone
+                      </span>
+                    </div>
+                  )}
+                </div>
+
+                <p className="text-[11px] font-medium leading-snug text-[#1F2421]/80">
+                  AFTER: 15-Minute Starlit Home Reset — More usable shelf space
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#1F2421]/10 pt-3.5 text-xs text-[#1F2421]/65">
+              <span>Featured tools: Stackable Pantry Bins + 2027 Reset Blueprint</span>
+              <span className="font-semibold tabular-nums text-[#2D4F3E]">Easy-to-follow setup</span>
+            </div>
+          </div>
+
+          {/* Right: Curation Standard & Authority Proof */}
+          <div className="flex flex-col justify-center lg:col-span-6">
+            <p className="text-xs font-semibold tracking-[0.14em] text-[#B86B4B]">
+              OUR CURATION STANDARD
+            </p>
+            <h2
+              id="curation-heading"
+              className="mt-2 font-editorial text-3xl font-semibold leading-tight tracking-tight text-[#1F2421] sm:text-4xl"
+            >
+              How We Select Every Item on @starlithome
+            </h2>
+            <p className="mt-4 text-sm leading-relaxed text-[#1F2421]/75 sm:text-base">
+              We never publish endless 80-item link dumps. We focus on compact footprints, useful everyday details, and designs that bring warmth to a space. Product specifications and availability can change, so always confirm them with the retailer.
+            </p>
+
+            <div className="mt-7 space-y-5">
+              {CURATION_PILLARS.map((pillar) => (
+                <div
+                  key={pillar.title}
+                  className="flex items-start gap-4 rounded-xl border border-[#1F2421]/10 bg-[#FAF8F5] p-4 sm:p-5"
+                >
+                  <div
+                    className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#2D4F3E] text-[#FAF8F5]"
+                    aria-hidden="true"
+                  >
+                    <Check className="h-4 w-4" />
+                  </div>
+                  <div>
+                    <h3 className="font-sans text-base font-semibold text-[#1F2421]">
+                      {pillar.title}
+                    </h3>
+                    <p className="mt-1 text-sm leading-relaxed text-[#1F2421]/75">
+                      {pillar.detail}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
