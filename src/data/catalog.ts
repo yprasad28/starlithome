@@ -9,8 +9,8 @@
  *    direct product link (e.g. `https://amzn.to/3AbCdEf` or `https://www.amazon.com/dp/ASIN?tag=starlithome-20`)
  *    and set `needsDirectProductUrl: false`.
  * 2. Digital Downloads (`gumroadUrl`):
- *    Verify each Gumroad product permalink matches your published listing
- *    (e.g. `https://starlithome.gumroad.com/l/home-reset-blueprint?wanted=true`).
+ *    Add each verified, published Gumroad product URL when ready
+ *    (products without a valid `gumroadUrl` remain disabled and flagged incomplete).
  *
  * Pinterest Deep-Linking (`?pick=<slug>` & `?cat=<category>` & `?admin=1`):
  * - Spotlight a specific product: `/?pick=pantry-bins`
@@ -294,7 +294,6 @@ export const PRODUCTS: Product[] = [
       'Framed vintage botanical prints styled in a warm sunlit neutral living room corner',
     category: 'Printable Wall Art',
     status: 'published',
-    gumroadUrl: 'https://starlithome.gumroad.com/l/vintage-botanical-prints?wanted=true',
     featured: true,
     filterCategories: ['printables', 'reset'],
     format: 'Instant ZIP Download',
@@ -318,7 +317,6 @@ export const PRODUCTS: Product[] = [
       'Organized pantry shelving illustrating the Home Reset & Pantry Declutter Blueprint',
     category: 'Home Reset',
     status: 'published',
-    gumroadUrl: 'https://starlithome.gumroad.com/l/home-reset-blueprint?wanted=true',
     filterCategories: ['reset', 'kitchen', 'printables'],
     format: '12-Page Printable PDF',
     artworkType: 'pantry-blueprint',
@@ -341,7 +339,6 @@ export const PRODUCTS: Product[] = [
       'Warm neutral living accent styled for the Renter-Friendly Gallery Wall Layout Guide',
     category: 'Printable Wall Art',
     status: 'published',
-    gumroadUrl: 'https://starlithome.gumroad.com/l/gallery-wall-guide?wanted=true',
     filterCategories: ['printables', 'reset'],
     format: 'Printable Templates',
     artworkType: 'gallery-guide',
