@@ -293,7 +293,7 @@ export const PRODUCTS: Product[] = [
     imageAlt:
       'Framed vintage botanical prints styled in a warm sunlit neutral living room corner',
     category: 'Printable Wall Art',
-    status: 'published',
+    status: 'coming-soon',
     featured: true,
     filterCategories: ['printables', 'reset'],
     format: 'Instant ZIP Download',
@@ -316,7 +316,7 @@ export const PRODUCTS: Product[] = [
     imageAlt:
       'Organized pantry shelving illustrating the Home Reset & Pantry Declutter Blueprint',
     category: 'Home Reset',
-    status: 'published',
+    status: 'coming-soon',
     filterCategories: ['reset', 'kitchen', 'printables'],
     format: '12-Page Printable PDF',
     artworkType: 'pantry-blueprint',
@@ -338,7 +338,7 @@ export const PRODUCTS: Product[] = [
     imageAlt:
       'Warm neutral living accent styled for the Renter-Friendly Gallery Wall Layout Guide',
     category: 'Printable Wall Art',
-    status: 'published',
+    status: 'coming-soon',
     filterCategories: ['printables', 'reset'],
     format: 'Printable Templates',
     artworkType: 'gallery-guide',
