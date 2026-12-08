@@ -20,12 +20,21 @@
 
 import bambooDrawerImg from '../assets/images/bamboo_drawer_organizer_1796478664920.jpg';
 import glassSpiceJarsImg from '../assets/images/glass_spice_jars_1796478663218.jpg';
+import heroNeutralLivingImg from '../assets/images/hero_neutral_living_1796478663615.jpg';
 import linenLampImg from '../assets/images/linen_pleated_lamp_1796478662288.jpg';
 import magneticSpiceRackImg from '../assets/images/magnetic_spice_rack_1796144165300.jpg';
 import pantryBinsImg from '../assets/images/pantry_bins_organizer_1796144160077.jpg';
 import undersinkOrganizerImg from '../assets/images/undersink_pullout_organizer_1796144161163.jpg';
 
 export type FilterCategory = 'all' | 'kitchen' | 'reset' | 'printables';
+
+export type ProductStatus = 'published' | 'coming-soon';
+
+export type ProductCategory =
+  | 'Kitchen Organization'
+  | 'Printable Wall Art'
+  | 'Home Reset'
+  | (string & {});
 
 export interface PhysicalPick {
   id: string;
@@ -43,18 +52,66 @@ export interface PhysicalPick {
   needsDirectProductUrl: boolean;
 }
 
-export interface DigitalProduct {
+export interface Product {
   id: string;
   slug: string;
   title: string;
-  categories: ('kitchen' | 'reset' | 'printables')[];
-  price: string;
-  format: string;
   description: string;
-  ctaLabel: string;
-  gumroadUrl: string;
-  artworkType: 'botanical-prints' | 'pantry-blueprint' | 'gallery-guide';
-  highlights: string[];
+  price: number;
+  currency: string;
+  image: string;
+  imageAlt?: string;
+  category: ProductCategory;
+  status: ProductStatus;
+  gumroadUrl?: string;
+  featured?: boolean;
+  /** Optional mapping to top-level storefront filter tabs */
+  filterCategories?: ('kitchen' | 'reset' | 'printables')[];
+  /** Optional format tag shown in cards and details (e.g. "12-Page Printable PDF") */
+  format?: string;
+  /** Included pages or files displayed in ProductDetail */
+  includedPages?: string[];
+  /** Optional built-in SVG preview variant for existing Starlit Home printables */
+  artworkType?: 'botanical-prints' | 'pantry-blueprint' | 'gallery-guide';
+}
+
+export type DigitalProduct = Product;
+
+export type ProductPurchaseState =
+  | { state: 'available'; url: string }
+  | { state: 'coming-soon' }
+  | { state: 'incomplete' };
+
+export function formatProductPrice(price: number, currency = 'USD'): string {
+  const hasDecimals = !Number.isInteger(price);
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency,
+    minimumFractionDigits: hasDecimals ? 2 : 0,
+    maximumFractionDigits: 2,
+  }).format(price);
+}
+
+export function getProductPurchaseState(product: Product): ProductPurchaseState {
+  if (product.status === 'coming-soon') {
+    return { state: 'coming-soon' };
+  }
+
+  const trimmedUrl = product.gumroadUrl?.trim();
+  if (!trimmedUrl) {
+    return { state: 'incomplete' };
+  }
+
+  try {
+    const parsed = new URL(trimmedUrl);
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+      return { state: 'available', url: trimmedUrl };
+    }
+  } catch {
+    return { state: 'incomplete' };
+  }
+
+  return { state: 'incomplete' };
 }
 
 export interface PainPoint {
@@ -200,20 +257,49 @@ export const PHYSICAL_PICKS: PhysicalPick[] = [
   },
 ];
 
-export const DIGITAL_PRODUCTS: DigitalProduct[] = [
+export const PRODUCTS: Product[] = [
+  {
+    id: 'pantry-reset-kit',
+    slug: 'pantry-reset-kit',
+    title: 'Pantry Reset Kit',
+    description:
+      'Zone-by-zone pantry reset guide, deep shelf layout planner, container sizing sheet, and minimalist dry-goods labels for compact kitchens.',
+    price: 5.99,
+    currency: 'USD',
+    image: pantryBinsImg,
+    imageAlt:
+      'Pantry Reset Kit cover showing stackable airtight pantry bins with minimalist dry-goods labels on white oak shelving',
+    category: 'Kitchen Organization',
+    status: 'coming-soon',
+    featured: true,
+    filterCategories: ['kitchen', 'reset', 'printables'],
+    format: 'Printable Digital Kit (PDF)',
+    includedPages: [
+      'Zone-by-zone pantry reset checklist',
+      'Deep shelf & cabinet layout planner',
+      'Container sizing reference sheet',
+      'Minimalist printable dry-goods labels',
+    ],
+  },
   {
     id: 'neutral-botanical-prints',
     slug: 'botanical-prints',
     title: 'Neutral Vintage Botanical Wall Art Set (6 Prints)',
-    categories: ['printables', 'reset'],
-    price: '$7',
-    format: 'Instant ZIP Download',
     description:
       'Includes 5 print ratios (2:3, 3:4, 4:5, 11×14, and ISO A4) at 300 DPI for US, UK, CA, and AU frame sizes.',
-    ctaLabel: 'Get Instant Bundle — $7 →',
+    price: 7,
+    currency: 'USD',
+    image: heroNeutralLivingImg,
+    imageAlt:
+      'Framed vintage botanical prints styled in a warm sunlit neutral living room corner',
+    category: 'Printable Wall Art',
+    status: 'published',
     gumroadUrl: 'https://starlithome.gumroad.com/l/vintage-botanical-prints?wanted=true',
+    featured: true,
+    filterCategories: ['printables', 'reset'],
+    format: 'Instant ZIP Download',
     artworkType: 'botanical-prints',
-    highlights: [
+    includedPages: [
       '6 original botanical herbarium studies',
       '300 DPI print-ready files',
       'US, UK, CA & AU frame ratios (incl. A4)',
@@ -223,15 +309,20 @@ export const DIGITAL_PRODUCTS: DigitalProduct[] = [
     id: 'home-reset-blueprint',
     slug: 'home-reset-planner',
     title: '2027 Home Reset & Pantry Declutter Blueprint',
-    categories: ['reset', 'kitchen', 'printables'],
-    price: '$5',
-    format: '12-Page Printable PDF',
     description:
       'Zone-by-zone declutter checklist, container sizing chart, and printable pantry inventory labels.',
-    ctaLabel: 'Get the Blueprint — $5 →',
+    price: 5,
+    currency: 'USD',
+    image: pantryBinsImg,
+    imageAlt:
+      'Organized pantry shelving illustrating the Home Reset & Pantry Declutter Blueprint',
+    category: 'Home Reset',
+    status: 'published',
     gumroadUrl: 'https://starlithome.gumroad.com/l/home-reset-blueprint?wanted=true',
+    filterCategories: ['reset', 'kitchen', 'printables'],
+    format: '12-Page Printable PDF',
     artworkType: 'pantry-blueprint',
-    highlights: [
+    includedPages: [
       'Zone-by-zone reset map',
       'Container sizing reference chart',
       '36 minimalist pantry labels',
@@ -241,21 +332,28 @@ export const DIGITAL_PRODUCTS: DigitalProduct[] = [
     id: 'gallery-wall-guide',
     slug: 'gallery-wall-guide',
     title: 'Renter-Friendly Gallery Wall Layout Guide',
-    categories: ['printables', 'reset'],
-    price: '$6',
-    format: 'Printable Templates',
     description:
       'Measured spacing templates for hanging frames over sofas and beds using removable adhesive strips.',
-    ctaLabel: 'Get Layout Guide — $6 →',
+    price: 6,
+    currency: 'USD',
+    image: linenLampImg,
+    imageAlt:
+      'Warm neutral living accent styled for the Renter-Friendly Gallery Wall Layout Guide',
+    category: 'Printable Wall Art',
+    status: 'published',
     gumroadUrl: 'https://starlithome.gumroad.com/l/gallery-wall-guide?wanted=true',
+    filterCategories: ['printables', 'reset'],
+    format: 'Printable Templates',
     artworkType: 'gallery-guide',
-    highlights: [
+    includedPages: [
       'Zero-drill spacing templates',
       'Sofa & bed proportion charts',
       'Frame size pairing key',
     ],
   },
 ];
+
+export const DIGITAL_PRODUCTS: DigitalProduct[] = PRODUCTS;
 
 export const CURATION_PILLARS: CurationPillar[] = [
   {

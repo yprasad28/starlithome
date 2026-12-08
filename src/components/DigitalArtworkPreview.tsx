@@ -1,8 +1,8 @@
-import type { DigitalProduct } from '../data/catalog';
+import type { Product } from '../data/catalog';
 import { CopyPinLinkButton } from './CopyPinLinkButton';
 
 interface DigitalArtworkPreviewProps {
-  type: DigitalProduct['artworkType'];
+  type: NonNullable<Product['artworkType']>;
   slug?: string;
   title?: string;
   showCopyButton?: boolean;

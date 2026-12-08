@@ -1,15 +1,22 @@
 import { useState } from 'react';
 import { Check, ExternalLink, Info, RotateCcw } from 'lucide-react';
 import {
-  DIGITAL_PRODUCTS,
   FILTER_TABS,
   PHYSICAL_PICKS,
-  type DigitalProduct,
+  PRODUCTS,
+  formatProductPrice,
   type FilterCategory,
   type PhysicalPick,
+  type Product,
 } from '../data/catalog';
 import { CopyPinLinkButton } from './CopyPinLinkButton';
-import { DigitalArtworkPreview } from './DigitalArtworkPreview';
+import {
+  ProductCover,
+  ProductPurchaseCta,
+  ProductStatusBadge,
+} from './ProductCard';
+import { ProductDetail } from './ProductDetail';
+import { ProductGrid } from './ProductGrid';
 
 interface ProductShowcaseProps {
   activeCategory: FilterCategory;
@@ -90,11 +97,13 @@ function PinSpotlightBanner({
   digitalMatch,
   isAdminMode,
   onClearPick,
+  onSelectProduct,
 }: {
   physicalMatch?: PhysicalPick;
-  digitalMatch?: DigitalProduct;
+  digitalMatch?: Product;
   isAdminMode: boolean;
   onClearPick: () => void;
+  onSelectProduct: (product: Product) => void;
 }) {
   const [imgFailed, setImgFailed] = useState(false);
 
@@ -196,21 +205,27 @@ function PinSpotlightBanner({
       {digitalMatch && (
         <div className="group mt-6 grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-5">
-            <DigitalArtworkPreview
-              type={digitalMatch.artworkType}
-              slug={digitalMatch.slug}
-              title={digitalMatch.title}
-              showCopyButton={isAdminMode}
-            />
+            <ProductCover product={digitalMatch} showCopyButton={isAdminMode} />
           </div>
 
           <div className="lg:col-span-7">
             <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-              <span className="tabular-nums text-[#B86B4B]">{digitalMatch.price}</span>
+              <span className="tabular-nums text-[#B86B4B]">
+                {formatProductPrice(digitalMatch.price, digitalMatch.currency)}
+              </span>
               <span aria-hidden="true" className="text-[#1F2421]/30">
                 •
               </span>
-              <span className="text-[#2D4F3E]">{digitalMatch.format}</span>
+              <span className="text-[#2D4F3E]">{digitalMatch.category}</span>
+              {digitalMatch.format && (
+                <>
+                  <span aria-hidden="true" className="text-[#1F2421]/30">
+                    •
+                  </span>
+                  <span className="text-[#1F2421]/65">{digitalMatch.format}</span>
+                </>
+              )}
+              <ProductStatusBadge product={digitalMatch} />
             </div>
 
             <h2 className="mt-2 font-editorial text-2xl font-semibold leading-snug text-[#1F2421] sm:text-3xl">
@@ -221,31 +236,39 @@ function PinSpotlightBanner({
               {digitalMatch.description}
             </p>
 
-            <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-xs font-medium text-[#1F2421]/75">
-              {digitalMatch.highlights.map((highlight) => (
-                <li key={highlight} className="flex items-center gap-1.5">
-                  <Check className="h-3.5 w-3.5 shrink-0 text-[#2D4F3E]" aria-hidden="true" />
-                  <span>{highlight}</span>
-                </li>
-              ))}
-            </ul>
+            {digitalMatch.includedPages && digitalMatch.includedPages.length > 0 && (
+              <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-xs font-medium text-[#1F2421]/75">
+                {digitalMatch.includedPages.map((page) => (
+                  <li key={page} className="flex items-center gap-1.5">
+                    <Check className="h-3.5 w-3.5 shrink-0 text-[#2D4F3E]" aria-hidden="true" />
+                    <span>{page}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
 
-            <div className="mt-6">
-              <a
-                href={digitalMatch.gumroadUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#2D4F3E] px-6 py-3 text-sm font-semibold text-[#FAF8F5] shadow-sm transition-colors duration-150 hover:bg-[#233F31] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D4F3E] sm:w-auto sm:text-[15px]"
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <ProductPurchaseCta product={digitalMatch} />
+              <button
+                type="button"
+                onClick={() => onSelectProduct(digitalMatch)}
+                className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center whitespace-nowrap rounded-lg border border-[#1F2421]/20 bg-[#FAF8F5] px-5 py-2.5 text-sm font-semibold text-[#1F2421] transition-colors duration-150 hover:border-[#1F2421]/40 hover:bg-[#FAF8F5]/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D4F3E] sm:w-auto"
               >
-                <span>{digitalMatch.ctaLabel}</span>
-                <ExternalLink className="h-4 w-4 opacity-85" aria-hidden="true" />
-              </a>
+                View Details
+              </button>
             </div>
           </div>
         </div>
       )}
     </div>
   );
+}
+
+function matchesDigitalCategory(product: Product, category: FilterCategory): boolean {
+  if (category === 'all' || category === 'printables') {
+    return true;
+  }
+  return product.filterCategories?.includes(category) ?? false;
 }
 
 export function ProductShowcase({
@@ -255,6 +278,8 @@ export function ProductShowcase({
   onCategoryChange,
   onClearPick,
 }: ProductShowcaseProps) {
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+
   const normalizedPick = selectedPickSlug?.toLowerCase() ?? null;
   const physicalMatch = normalizedPick
     ? PHYSICAL_PICKS.find(
@@ -264,7 +289,7 @@ export function ProductShowcase({
     : undefined;
   const digitalMatch =
     normalizedPick && !physicalMatch
-      ? DIGITAL_PRODUCTS.find(
+      ? PRODUCTS.find(
           (item) =>
             item.slug.toLowerCase() === normalizedPick || item.id.toLowerCase() === normalizedPick
         )
@@ -277,17 +302,16 @@ export function ProductShowcase({
         ? []
         : PHYSICAL_PICKS.filter((item) => item.category === activeCategory);
 
-  const filteredDigital =
-    activeCategory === 'all' || activeCategory === 'printables'
-      ? DIGITAL_PRODUCTS
-      : DIGITAL_PRODUCTS.filter((item) => item.categories.includes(activeCategory));
+  const filteredDigital = PRODUCTS.filter((item) =>
+    matchesDigitalCategory(item, activeCategory)
+  );
 
   const getTabCount = (tabId: FilterCategory) => {
-    if (tabId === 'all') return PHYSICAL_PICKS.length + DIGITAL_PRODUCTS.length;
-    if (tabId === 'printables') return DIGITAL_PRODUCTS.length;
+    if (tabId === 'all') return PHYSICAL_PICKS.length + PRODUCTS.length;
+    if (tabId === 'printables') return PRODUCTS.length;
     return (
       PHYSICAL_PICKS.filter((i) => i.category === tabId).length +
-      DIGITAL_PRODUCTS.filter((i) => i.categories.includes(tabId)).length
+      PRODUCTS.filter((i) => matchesDigitalCategory(i, tabId)).length
     );
   };
 
@@ -304,6 +328,7 @@ export function ProductShowcase({
           digitalMatch={digitalMatch}
           isAdminMode={isAdminMode}
           onClearPick={onClearPick}
+          onSelectProduct={setSelectedProduct}
         />
 
         {/* Section Header + Interactive Filter Tabs */}
@@ -415,85 +440,29 @@ export function ProductShowcase({
                 </p>
               </div>
               <span className="shrink-0 text-xs font-medium tabular-nums text-[#1F2421]/55">
-                Instant 300 DPI Files · $5–$7
+                Instant 300 DPI Files · {filteredDigital.filter((p) => p.status === 'published').length}{' '}
+                Published
+                {filteredDigital.some((p) => p.status === 'coming-soon')
+                  ? ` · ${filteredDigital.filter((p) => p.status === 'coming-soon').length} Coming Soon`
+                  : ''}
               </span>
             </div>
 
-            <div className="mt-7 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-7">
-              {filteredDigital.map((product, index) => {
-                const isSpotlight = filteredDigital.length === 3 && index === 0;
-                return (
-                  <article
-                    key={product.id}
-                    className={`group flex flex-col overflow-hidden rounded-xl border border-[#1F2421]/10 bg-[#EFECE6] p-5 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#1F2421]/20 sm:p-6 ${
-                      isSpotlight
-                        ? 'lg:col-span-2 lg:grid lg:grid-cols-12 lg:items-center lg:gap-8'
-                        : ''
-                    }`}
-                  >
-                    <div className={isSpotlight ? 'lg:col-span-5' : ''}>
-                      <DigitalArtworkPreview
-                        type={product.artworkType}
-                        slug={product.slug}
-                        title={product.title}
-                        showCopyButton={isAdminMode}
-                      />
-                    </div>
-
-                    <div
-                      className={`mt-5 flex flex-1 flex-col justify-between ${
-                        isSpotlight ? 'lg:col-span-7 lg:mt-0' : ''
-                      }`}
-                    >
-                      <div>
-                        <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-                          <span className="tabular-nums text-[#B86B4B]">{product.price}</span>
-                          <span aria-hidden="true" className="text-[#1F2421]/30">
-                            •
-                          </span>
-                          <span className="text-[#2D4F3E]">{product.format}</span>
-                        </div>
-
-                        <h4 className="mt-2 font-editorial text-xl font-semibold leading-snug text-[#1F2421] sm:text-2xl">
-                          {product.title}
-                        </h4>
-
-                        <p className="mt-2.5 text-sm leading-relaxed text-[#1F2421]/75 sm:text-[15px]">
-                          {product.description}
-                        </p>
-
-                        <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-xs font-medium text-[#1F2421]/70">
-                          {product.highlights.map((highlight) => (
-                            <li key={highlight} className="flex items-center gap-1.5">
-                              <Check
-                                className="h-3.5 w-3.5 shrink-0 text-[#2D4F3E]"
-                                aria-hidden="true"
-                              />
-                              <span>{highlight}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      <div className="mt-6">
-                        <a
-                          href={product.gumroadUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#2D4F3E] px-5 py-2.5 text-sm font-semibold text-[#FAF8F5] transition-colors duration-150 hover:bg-[#233F31] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D4F3E] sm:w-auto"
-                        >
-                          <span>{product.ctaLabel}</span>
-                          <ExternalLink className="h-3.5 w-3.5 opacity-80" aria-hidden="true" />
-                        </a>
-                      </div>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
+            <ProductGrid
+              products={filteredDigital}
+              isAdminMode={isAdminMode}
+              onSelectProduct={setSelectedProduct}
+              showCategoryFilter={activeCategory === 'all' || activeCategory === 'printables'}
+            />
           </div>
         )}
       </div>
+
+      <ProductDetail
+        product={selectedProduct}
+        isAdminMode={isAdminMode}
+        onClose={() => setSelectedProduct(null)}
+      />
     </section>
   );
 }
