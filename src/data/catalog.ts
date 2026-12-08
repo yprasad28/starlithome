@@ -270,7 +270,8 @@ export const PRODUCTS: Product[] = [
     imageAlt:
       'Pantry Reset Kit cover showing stackable airtight pantry bins with minimalist dry-goods labels on white oak shelving',
     category: 'Kitchen Organization',
-    status: 'coming-soon',
+    status: 'published',
+    gumroadUrl: 'https://starlithome.gumroad.com/l/aorycv',
     featured: true,
     filterCategories: ['kitchen', 'reset', 'printables'],
     format: 'Printable Digital Kit (PDF)',
