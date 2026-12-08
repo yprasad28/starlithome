@@ -61,7 +61,7 @@ export function Footer({ onSelectCategory }: FooterProps) {
             </nav>
 
             <a
-              href="https://pinterest.com/starlithome"
+              href="https://www.pinterest.com/starlithomehaven/"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex min-h-[46px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#FAF8F5] px-5 py-2.5 text-sm font-semibold text-[#1F2421] transition-colors duration-150 hover:bg-[#EFECE6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FAF8F5]"
