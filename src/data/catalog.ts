@@ -75,7 +75,7 @@ export interface Product {
   /** Included pages or files displayed in ProductDetail */
   includedPages?: string[];
   /** Optional built-in SVG preview variant for existing Starlit Home printables */
-  artworkType?: 'botanical-prints' | 'pantry-blueprint' | 'gallery-guide';
+  artworkType?: 'pantry-reset-kit' | 'botanical-prints' | 'pantry-blueprint' | 'gallery-guide';
 }
 
 export type DigitalProduct = Product;
@@ -308,6 +308,7 @@ export const PRODUCTS: Product[] = [
     featured: true,
     filterCategories: ['kitchen', 'reset', 'printables'],
     format: '6 Printable Pages · Instant PDF',
+    artworkType: 'pantry-reset-kit',
     highlights: [
       '6 printable pages (instant PDF download)',
       'Shelf planning & container sizing sheets',

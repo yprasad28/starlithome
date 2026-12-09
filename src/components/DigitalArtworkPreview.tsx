@@ -6,6 +6,7 @@ interface DigitalArtworkPreviewProps {
   slug?: string;
   title?: string;
   showCopyButton?: boolean;
+  hideCopyButton?: boolean;
 }
 
 export function DigitalArtworkPreview({
@@ -13,11 +14,150 @@ export function DigitalArtworkPreview({
   slug,
   title,
   showCopyButton = false,
+  hideCopyButton = false,
 }: DigitalArtworkPreviewProps) {
   const copyButton =
-    slug && title ? (
+    !hideCopyButton && slug && title ? (
       <CopyPinLinkButton slug={slug} title={title} alwaysVisible={showCopyButton} />
     ) : null;
+
+  if (type === 'pantry-reset-kit') {
+    return (
+      <div className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-lg border border-[#1F2421]/10 bg-[#E8E3D9] p-4 pb-8 sm:p-5 sm:pb-8">
+        {copyButton}
+        <div
+          className="grid w-full max-w-[330px] grid-cols-3 gap-2 sm:gap-2.5"
+          aria-hidden="true"
+        >
+          {/* Page 1: Checklist */}
+          <div className="flex flex-col justify-between rounded-[3px] border border-[#1F2421]/15 bg-[#FAF8F5] p-2 shadow-xs">
+            <div className="border-b border-[#1F2421]/10 pb-1 text-[7px] font-bold tracking-[0.08em] text-[#2D4F3E]">
+              01 CHECKLIST
+            </div>
+            <div className="my-1.5 space-y-1">
+              <div className="flex items-center gap-1">
+                <span className="h-1.5 w-1.5 shrink-0 rounded-[1px] bg-[#2D4F3E]" />
+                <span className="h-1 flex-1 rounded-full bg-[#1F2421]/20" />
+              </div>
+              <div className="flex items-center gap-1">
+                <span className="h-1.5 w-1.5 shrink-0 rounded-[1px] bg-[#2D4F3E]" />
+                <span className="h-1 w-4/5 rounded-full bg-[#1F2421]/15" />
+              </div>
+              <div className="flex items-center gap-1">
+                <span className="h-1.5 w-1.5 shrink-0 rounded-[1px] border border-[#2D4F3E]/60" />
+                <span className="h-1 w-3/4 rounded-full bg-[#1F2421]/15" />
+              </div>
+            </div>
+            <div className="text-[6px] font-medium text-[#1F2421]/50">Zone Reset</div>
+          </div>
+
+          {/* Page 2: Shelf Plan */}
+          <div className="flex -translate-y-1 flex-col justify-between rounded-[3px] border border-[#1F2421]/15 bg-[#FAF8F5] p-2 shadow-xs">
+            <div className="border-b border-[#1F2421]/10 pb-1 text-[7px] font-bold tracking-[0.08em] text-[#B86B4B]">
+              02 SHELF PLAN
+            </div>
+            <div className="my-1.5 grid grid-cols-2 gap-1">
+              <div className="rounded-[2px] border border-[#2D4F3E]/30 bg-[#EFECE6] p-1 text-center text-[5.5px] font-semibold text-[#2D4F3E]">
+                ZONE A
+              </div>
+              <div className="rounded-[2px] border border-[#B86B4B]/30 bg-[#EFECE6] p-1 text-center text-[5.5px] font-semibold text-[#B86B4B]">
+                ZONE B
+              </div>
+              <div className="col-span-2 rounded-[2px] border border-[#1F2421]/15 bg-[#EFECE6]/70 py-0.5 text-center text-[5.5px] font-medium text-[#1F2421]/65">
+                BULK &amp; DRY GOODS
+              </div>
+            </div>
+            <div className="text-[6px] font-medium text-[#1F2421]/50">Layout Map</div>
+          </div>
+
+          {/* Page 3: Container Sizing */}
+          <div className="flex flex-col justify-between rounded-[3px] border border-[#1F2421]/15 bg-[#FAF8F5] p-2 shadow-xs">
+            <div className="border-b border-[#1F2421]/10 pb-1 text-[7px] font-bold tracking-[0.08em] text-[#2D4F3E]">
+              03 SIZING
+            </div>
+            <div className="my-1.5 flex items-end justify-between gap-1 px-0.5">
+              <div className="h-5 w-1/3 rounded-[2px] border border-[#2D4F3E]/40 bg-[#EFECE6]" />
+              <div className="h-7 w-1/3 rounded-[2px] border border-[#2D4F3E]/50 bg-[#EFECE6]" />
+              <div className="h-4 w-1/3 rounded-[2px] border border-[#B86B4B]/40 bg-[#EFECE6]" />
+            </div>
+            <div className="text-[6px] font-medium text-[#1F2421]/50">Bin Guide</div>
+          </div>
+
+          {/* Page 4: Labels */}
+          <div className="flex flex-col justify-between rounded-[3px] border border-[#1F2421]/15 bg-[#FAF8F5] p-2 shadow-xs">
+            <div className="border-b border-[#1F2421]/10 pb-1 text-[7px] font-bold tracking-[0.08em] text-[#B86B4B]">
+              04 LABELS
+            </div>
+            <div className="my-1.5 grid grid-cols-2 gap-1">
+              <span className="rounded-[2px] border border-[#1F2421]/15 bg-[#EFECE6]/80 py-0.5 text-center text-[5.5px] font-semibold tracking-wider text-[#1F2421]/80">
+                OATS
+              </span>
+              <span className="rounded-[2px] border border-[#1F2421]/15 bg-[#EFECE6]/80 py-0.5 text-center text-[5.5px] font-semibold tracking-wider text-[#1F2421]/80">
+                PASTA
+              </span>
+              <span className="rounded-[2px] border border-[#1F2421]/15 bg-[#EFECE6]/80 py-0.5 text-center text-[5.5px] font-semibold tracking-wider text-[#1F2421]/80">
+                FLOUR
+              </span>
+              <span className="rounded-[2px] border border-[#1F2421]/15 bg-[#EFECE6]/80 py-0.5 text-center text-[5.5px] font-semibold tracking-wider text-[#1F2421]/80">
+                RICE
+              </span>
+            </div>
+            <div className="text-[6px] font-medium text-[#1F2421]/50">Print Labels</div>
+          </div>
+
+          {/* Page 5: Inventory */}
+          <div className="flex -translate-y-1 flex-col justify-between rounded-[3px] border border-[#1F2421]/15 bg-[#FAF8F5] p-2 shadow-xs">
+            <div className="border-b border-[#1F2421]/10 pb-1 text-[7px] font-bold tracking-[0.08em] text-[#2D4F3E]">
+              05 INVENTORY
+            </div>
+            <div className="my-1.5 space-y-1">
+              <div className="flex justify-between gap-1">
+                <span className="h-1 w-2/3 rounded-full bg-[#1F2421]/20" />
+                <span className="h-1 w-1/4 rounded-full bg-[#2D4F3E]/45" />
+              </div>
+              <div className="flex justify-between gap-1">
+                <span className="h-1 w-3/5 rounded-full bg-[#1F2421]/15" />
+                <span className="h-1 w-1/4 rounded-full bg-[#2D4F3E]/45" />
+              </div>
+              <div className="flex justify-between gap-1">
+                <span className="h-1 w-2/3 rounded-full bg-[#1F2421]/15" />
+                <span className="h-1 w-1/4 rounded-full bg-[#B86B4B]/50" />
+              </div>
+            </div>
+            <div className="text-[6px] font-medium text-[#1F2421]/50">Staples Log</div>
+          </div>
+
+          {/* Page 6: Restock */}
+          <div className="flex flex-col justify-between rounded-[3px] border border-[#1F2421]/15 bg-[#FAF8F5] p-2 shadow-xs">
+            <div className="border-b border-[#1F2421]/10 pb-1 text-[7px] font-bold tracking-[0.08em] text-[#B86B4B]">
+              06 RESTOCK
+            </div>
+            <div className="my-1.5 space-y-1">
+              <div className="flex items-center gap-1">
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#B86B4B]/70" />
+                <span className="h-1 flex-1 rounded-full bg-[#1F2421]/18" />
+              </div>
+              <div className="flex items-center gap-1">
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#2D4F3E]/70" />
+                <span className="h-1 w-4/5 rounded-full bg-[#1F2421]/15" />
+              </div>
+              <div className="flex items-center gap-1">
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#2D4F3E]/70" />
+                <span className="h-1 w-3/4 rounded-full bg-[#1F2421]/15" />
+              </div>
+            </div>
+            <div className="text-[6px] font-medium text-[#1F2421]/50">Weekly Sync</div>
+          </div>
+        </div>
+        <span
+          aria-hidden="true"
+          className="absolute right-3 bottom-2 text-[10px] font-semibold tracking-[0.12em] text-[#1F2421]/60"
+        >
+          6 PRINTABLE PAGES · INSTANT PDF
+        </span>
+      </div>
+    );
+  }
 
   if (type === 'botanical-prints') {
     return (

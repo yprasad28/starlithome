@@ -334,6 +334,15 @@ export function ProductShowcase({
   const filteredDigital = PRODUCTS.filter((item) =>
     matchesDigitalCategory(item, activeCategory)
   );
+  const activeTabLabel =
+    FILTER_TABS.find((tab) => tab.id === activeCategory)?.label ?? 'All Picks';
+  const totalInActiveView = filteredPhysical.length + filteredDigital.length;
+  const publishedDigitalCount = filteredDigital.filter(
+    (product) => product.status === 'published'
+  ).length;
+  const comingSoonDigitalCount = filteredDigital.filter(
+    (product) => product.status === 'coming-soon'
+  ).length;
 
   const getTabCount = (tabId: FilterCategory) => {
     if (tabId === 'all') return PHYSICAL_PICKS.length + PRODUCTS.length;
@@ -422,8 +431,10 @@ export function ProductShowcase({
                   everyday storage.
                 </p>
               </div>
-              <span className="shrink-0 text-xs font-medium tabular-nums text-[#1F2421]/55">
-                Showing {filteredPhysical.length} of {PHYSICAL_PICKS.length} items
+              <span className="shrink-0 text-xs font-medium tabular-nums text-[#1F2421]/60">
+                Showing {filteredPhysical.length} of {PHYSICAL_PICKS.length} Amazon{' '}
+                {filteredPhysical.length === 1 ? 'pick' : 'picks'} ({totalInActiveView} total in{' '}
+                {activeTabLabel})
               </span>
             </div>
 
@@ -468,12 +479,11 @@ export function ProductShowcase({
                   home or locally.
                 </p>
               </div>
-              <span className="shrink-0 text-xs font-medium tabular-nums text-[#1F2421]/55">
-                Instant 300 DPI Files · {filteredDigital.filter((p) => p.status === 'published').length}{' '}
+              <span className="shrink-0 text-xs font-medium tabular-nums text-[#1F2421]/60">
+                Showing {filteredDigital.length} of {PRODUCTS.length} digital{' '}
+                {filteredDigital.length === 1 ? 'item' : 'items'} · {publishedDigitalCount}{' '}
                 Published
-                {filteredDigital.some((p) => p.status === 'coming-soon')
-                  ? ` · ${filteredDigital.filter((p) => p.status === 'coming-soon').length} Coming Soon`
-                  : ''}
+                {comingSoonDigitalCount > 0 ? ` · ${comingSoonDigitalCount} Coming Soon` : ''}
               </span>
             </div>
 

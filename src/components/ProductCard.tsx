@@ -11,9 +11,14 @@ import { DigitalArtworkPreview } from './DigitalArtworkPreview';
 interface ProductCoverProps {
   product: Product;
   showCopyButton?: boolean;
+  hideCopyButton?: boolean;
 }
 
-export function ProductCover({ product, showCopyButton = false }: ProductCoverProps) {
+export function ProductCover({
+  product,
+  showCopyButton = false,
+  hideCopyButton = false,
+}: ProductCoverProps) {
   const [imgFailed, setImgFailed] = useState(false);
 
   if (product.artworkType) {
@@ -23,17 +28,20 @@ export function ProductCover({ product, showCopyButton = false }: ProductCoverPr
         slug={product.slug}
         title={product.title}
         showCopyButton={showCopyButton}
+        hideCopyButton={hideCopyButton}
       />
     );
   }
 
   return (
     <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-[#1F2421]/10 bg-[#E8E3D9]">
-      <CopyPinLinkButton
-        slug={product.slug}
-        title={product.title}
-        alwaysVisible={showCopyButton}
-      />
+      {!hideCopyButton && (
+        <CopyPinLinkButton
+          slug={product.slug}
+          title={product.title}
+          alwaysVisible={showCopyButton}
+        />
+      )}
       {!imgFailed && product.image ? (
         <img
           src={product.image}
@@ -173,7 +181,7 @@ export function ProductCard({
           aria-label={`View details for ${product.title}`}
           className="block w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D4F3E]"
         >
-          <ProductCover product={product} showCopyButton={false} />
+          <ProductCover product={product} hideCopyButton />
         </button>
       </div>
 
