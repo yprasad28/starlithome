@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { FileDown, Globe, ShieldCheck } from 'lucide-react';
 import heroNeutralLivingImg from '../assets/images/hero_neutral_living_1796478663615.jpg';
-import type { FilterCategory } from '../data/catalog';
+import { PHYSICAL_PICKS, PRODUCTS, type FilterCategory } from '../data/catalog';
 
 interface HeroProps {
   onSelectCategory: (category: FilterCategory, targetId?: string) => void;
@@ -100,7 +100,7 @@ export function Hero({ onSelectCategory }: HeroProps) {
                   2027 Home Reset &amp; Small Kitchen Edit
                 </span>
                 <span className="shrink-0 font-medium tabular-nums text-[#B86B4B]">
-                  9 Curated Finds
+                  {PHYSICAL_PICKS.length + PRODUCTS.length} Curated Finds
                 </span>
               </div>
             </div>

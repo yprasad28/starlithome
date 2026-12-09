@@ -119,7 +119,7 @@ export function ProductDetail({
             )}
 
             <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:items-center">
-              <ProductPurchaseCta product={product} />
+              <ProductPurchaseCta product={product} className="w-full sm:w-auto" />
             </div>
 
             {purchaseState.state === 'coming-soon' && (

@@ -15,7 +15,6 @@ import {
   ProductPurchaseCta,
   ProductStatusBadge,
 } from './ProductCard';
-import { ProductDetail } from './ProductDetail';
 import { ProductGrid } from './ProductGrid';
 
 interface ProductShowcaseProps {
@@ -24,6 +23,7 @@ interface ProductShowcaseProps {
   isAdminMode: boolean;
   onCategoryChange: (category: FilterCategory) => void;
   onClearPick: () => void;
+  onSelectProduct: (product: Product) => void;
 }
 
 function PhysicalPickCard({
@@ -34,11 +34,12 @@ function PhysicalPickCard({
   isAdminMode: boolean;
 }) {
   const [imgFailed, setImgFailed] = useState(false);
+  const bulletHighlights = pick.highlights.slice(0, 3);
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#1F2421]/10 bg-[#EFECE6]/55 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#1F2421]/20">
+    <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#1F2421]/10 bg-[#EFECE6]/75 p-5 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#1F2421]/20 sm:p-6">
       {/* 4:3 Editorial Photo */}
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#E6E1D7]">
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-[#1F2421]/10 bg-[#E8E3D9]">
         <CopyPinLinkButton slug={pick.slug} title={pick.title} alwaysVisible={isAdminMode} />
         {!imgFailed ? (
           <img
@@ -62,31 +63,49 @@ function PhysicalPickCard({
       </div>
 
       {/* Card Content */}
-      <div className="flex flex-1 flex-col p-5">
-        <div className="flex items-center justify-between gap-2 text-xs">
-          <span className="font-semibold tracking-wide text-[#B86B4B]">{pick.badge}</span>
-          <span className="text-[#1F2421]/55">{pick.categoryLabel}</span>
+      <div className="mt-5 flex flex-1 flex-col">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="text-xs font-semibold tracking-wide text-[#2D4F3E]">
+            {pick.categoryLabel}
+          </span>
+          <span className="inline-flex items-center rounded-full border border-[#B86B4B]/30 bg-[#FAF8F5] px-2.5 py-0.5 text-[11px] font-semibold text-[#B86B4B]">
+            {pick.badge}
+          </span>
         </div>
 
-        <h4 className="mt-2 font-editorial text-lg font-semibold leading-snug text-[#1F2421]">
+        <h4 className="mt-2.5 font-editorial text-xl font-semibold leading-snug text-[#1F2421]">
           {pick.title}
         </h4>
 
-        <p className="mt-1.5 flex-1 text-sm leading-relaxed text-[#1F2421]/75">{pick.benefit}</p>
+        <p className="mt-2 text-sm leading-relaxed text-[#1F2421]/75">{pick.benefit}</p>
 
-        <div className="mt-4 flex items-center justify-between border-t border-[#1F2421]/10 pt-3.5 text-xs font-medium text-[#1F2421]/70">
-          <span>{pick.spec}</span>
+        {bulletHighlights.length > 0 && (
+          <ul className="mt-4 space-y-1.5 text-xs font-medium text-[#1F2421]/75">
+            {bulletHighlights.map((highlight) => (
+              <li key={highlight} className="flex items-start gap-2">
+                <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#2D4F3E]" aria-hidden="true" />
+                <span>{highlight}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <div className="mt-auto pt-5">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#1F2421]/10 pt-3.5 text-xs">
+            <span className="font-medium text-[#1F2421]/70">{pick.spec}</span>
+            <span className="font-semibold text-[#B86B4B]">Amazon Pick</span>
+          </div>
+
+          <a
+            href={pick.affiliateUrl}
+            target="_blank"
+            rel="noopener noreferrer sponsored"
+            aria-label={`View ${pick.title} on Amazon (opens in a new tab)`}
+            className="mt-3.5 inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-[#2D4F3E] px-4 py-2.5 text-sm font-semibold text-[#FAF8F5] transition-colors duration-150 hover:bg-[#233F31] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D4F3E]"
+          >
+            <span>View on Amazon →</span>
+          </a>
         </div>
-
-        <a
-          href={pick.affiliateUrl}
-          target="_blank"
-          rel="noopener noreferrer sponsored"
-          aria-label={`View ${pick.title} on Amazon (opens in a new tab)`}
-          className="mt-3.5 inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-[#2D4F3E] px-4 py-2.5 text-sm font-semibold text-[#FAF8F5] transition-colors duration-150 hover:bg-[#233F31] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D4F3E]"
-        >
-          <span>View on Amazon →</span>
-        </a>
       </div>
     </article>
   );
@@ -183,6 +202,17 @@ function PinSpotlightBanner({
               {physicalMatch.benefit}
             </p>
 
+            {physicalMatch.highlights.length > 0 && (
+              <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-xs font-medium text-[#1F2421]/75">
+                {physicalMatch.highlights.slice(0, 3).map((highlight) => (
+                  <li key={highlight} className="flex items-center gap-1.5">
+                    <Check className="h-3.5 w-3.5 shrink-0 text-[#2D4F3E]" aria-hidden="true" />
+                    <span>{highlight}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
               <a
                 href={physicalMatch.affiliateUrl}
@@ -277,9 +307,8 @@ export function ProductShowcase({
   isAdminMode,
   onCategoryChange,
   onClearPick,
+  onSelectProduct,
 }: ProductShowcaseProps) {
-  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
-
   const normalizedPick = selectedPickSlug?.toLowerCase() ?? null;
   const physicalMatch = normalizedPick
     ? PHYSICAL_PICKS.find(
@@ -328,7 +357,7 @@ export function ProductShowcase({
           digitalMatch={digitalMatch}
           isAdminMode={isAdminMode}
           onClearPick={onClearPick}
-          onSelectProduct={setSelectedProduct}
+          onSelectProduct={onSelectProduct}
         />
 
         {/* Section Header + Interactive Filter Tabs */}
@@ -451,18 +480,12 @@ export function ProductShowcase({
             <ProductGrid
               products={filteredDigital}
               isAdminMode={isAdminMode}
-              onSelectProduct={setSelectedProduct}
+              onSelectProduct={onSelectProduct}
               showCategoryFilter={activeCategory === 'all' || activeCategory === 'printables'}
             />
           </div>
         )}
       </div>
-
-      <ProductDetail
-        product={selectedProduct}
-        isAdminMode={isAdminMode}
-        onClose={() => setSelectedProduct(null)}
-      />
     </section>
   );
 }

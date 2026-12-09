@@ -45,6 +45,7 @@ export interface PhysicalPick {
   badge: string;
   benefit: string;
   spec: string;
+  highlights: string[];
   image: string;
   imageAlt: string;
   affiliateUrl: string;
@@ -67,8 +68,10 @@ export interface Product {
   featured?: boolean;
   /** Optional mapping to top-level storefront filter tabs */
   filterCategories?: ('kitchen' | 'reset' | 'printables')[];
-  /** Optional format tag shown in cards and details (e.g. "12-Page Printable PDF") */
+  /** Optional format tag shown in cards and details (e.g. "6-Page Instant PDF") */
   format?: string;
+  /** Up to 3 concise card highlights (falls back to includedPages.slice(0, 3)) */
+  highlights?: string[];
   /** Included pages or files displayed in ProductDetail */
   includedPages?: string[];
   /** Optional built-in SVG preview variant for existing Starlit Home printables */
@@ -169,6 +172,11 @@ export const PHYSICAL_PICKS: PhysicalPick[] = [
     badge: 'Drawer Storage',
     benefit: 'Divides tangled utensils and prep tools into neat, tiered compartments.',
     spec: 'Natural Bamboo · Expandable 3-Tier',
+    highlights: [
+      'Expandable side panels for custom drawer fit',
+      '3-tier layout keeps everyday tools visible',
+      'Warm natural bamboo finish',
+    ],
     image: bambooDrawerImg,
     imageAlt:
       'Pulled-out cream kitchen drawer fitted with a 3-tier natural bamboo utensil organizer holding wooden spoons and measuring tools',
@@ -185,6 +193,11 @@ export const PHYSICAL_PICKS: PhysicalPick[] = [
     badge: 'Ambient Lighting',
     benefit: 'Brings soft, diffused warmth to dim corners, consoles, and nightstands.',
     spec: 'Textured Ceramic Base · Pleated Linen Shade',
+    highlights: [
+      'Pleated linen shade softens harsh glare',
+      'Compact footprint for consoles & nightstands',
+      'Warm ceramic texture suits neutral rooms',
+    ],
     image: linenLampImg,
     imageAlt:
       'Pleated warm cream linen table lamp with a textured ceramic base glowing on an oak console table',
@@ -200,6 +213,11 @@ export const PHYSICAL_PICKS: PhysicalPick[] = [
     badge: 'Pantry Cohesion',
     benefit: 'Includes matching bamboo-lid jars and minimalist labels for uniform spice storage.',
     spec: '24 Glass Jars · Bamboo Lids & Labels',
+    highlights: [
+      '24 uniform square glass jars save shelf depth',
+      'Airtight bamboo lids keep spices fresh',
+      'Minimalist pre-printed pantry labels included',
+    ],
     image: glassSpiceJarsImg,
     imageAlt:
       'Square airtight glass spice jars with natural bamboo lids and minimalist cream labels arranged on an oak tray',
@@ -216,6 +234,11 @@ export const PHYSICAL_PICKS: PhysicalPick[] = [
     badge: 'Space Saver',
     benefit: 'Stacks cleanly to make use of tall shelf gaps while keeping dry staples visible.',
     spec: 'Clear Stackable Bins · Airtight Lids',
+    highlights: [
+      'Vertical stacking uses wasted shelf height',
+      'Clear sides prevent duplicate grocery buys',
+      'Airtight lids for oats, pasta, and grains',
+    ],
     image: pantryBinsImg,
     imageAlt:
       'Clear stackable airtight pantry bins neatly labeled with oats, pasta, lentils, and almonds on white oak kitchen shelving',
@@ -232,6 +255,11 @@ export const PHYSICAL_PICKS: PhysicalPick[] = [
     badge: 'Cabinet Access',
     benefit: 'Slides out smoothly around sink plumbing so back-of-cabinet items stay reachable.',
     spec: 'Matte Steel Frame · 2-Tier Sliding',
+    highlights: [
+      'L-shaped tier fits around sink plumbing',
+      'Smooth pull-out drawer for back-shelf access',
+      'Compact matte steel frame for rentals',
+    ],
     image: undersinkOrganizerImg,
     imageAlt:
       'Matte black 2-tier sliding under-sink cabinet organizer holding amber glass soap bottles, brushes, and folded linens',
@@ -248,6 +276,11 @@ export const PHYSICAL_PICKS: PhysicalPick[] = [
     badge: 'Space Saver',
     benefit: 'Mounts magnetically to the side of your fridge to keep everyday spices close at hand.',
     spec: 'Powder-Coated Steel · Magnetic Mount',
+    highlights: [
+      'Zero-drill magnetic mount for rental kitchens',
+      'Frees cabinet space on fridge side panels',
+      'Matte powder-coated steel guardrails',
+    ],
     image: magneticSpiceRackImg,
     imageAlt:
       'Two matte black magnetic spice shelves mounted on a stainless steel refrigerator holding labeled glass spice jars',
@@ -263,7 +296,7 @@ export const PRODUCTS: Product[] = [
     slug: 'pantry-reset-kit',
     title: 'Pantry Reset Kit',
     description:
-      'Zone-by-zone pantry reset guide, deep shelf layout planner, container sizing sheet, and minimalist dry-goods labels for compact kitchens.',
+      'Includes 6 printable pages (instant PDF download) covering pantry organization, deep shelf planning, container sizing, minimalist labels, and restocking.',
     price: 5.99,
     currency: 'USD',
     image: pantryBinsImg,
@@ -274,12 +307,19 @@ export const PRODUCTS: Product[] = [
     gumroadUrl: 'https://starlithome.gumroad.com/l/aorycv',
     featured: true,
     filterCategories: ['kitchen', 'reset', 'printables'],
-    format: 'Printable Digital Kit (PDF)',
+    format: '6 Printable Pages · Instant PDF',
+    highlights: [
+      '6 printable pages (instant PDF download)',
+      'Shelf planning & container sizing sheets',
+      'Minimalist labels & restocking tracker',
+    ],
     includedPages: [
-      'Zone-by-zone pantry reset checklist',
-      'Deep shelf & cabinet layout planner',
-      'Container sizing reference sheet',
-      'Minimalist printable dry-goods labels',
+      'Page 1: Pantry organization & declutter reset checklist',
+      'Page 2: Deep shelf & cabinet zone layout planner',
+      'Page 3: Container sizing & bin measurement reference',
+      'Page 4: Minimalist printable dry-goods pantry labels',
+      'Page 5: Pantry inventory & restocking tracker',
+      'Page 6: Weekly quick-reset & rotation guide',
     ],
   },
   {

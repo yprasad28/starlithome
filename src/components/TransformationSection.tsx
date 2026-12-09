@@ -1,7 +1,18 @@
 import { useState } from 'react';
-import { Check } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
 import pantryBinsImg from '../assets/images/pantry_bins_organizer_1796144160077.jpg';
-import { CURATION_PILLARS } from '../data/catalog';
+import {
+  CURATION_PILLARS,
+  PRODUCTS,
+  formatProductPrice,
+  type FilterCategory,
+  type Product,
+} from '../data/catalog';
+
+interface TransformationSectionProps {
+  onSelectCategory: (category: FilterCategory, targetId?: string) => void;
+  onSelectProduct: (product: Product) => void;
+}
 
 function ClutteredShelfDiagram() {
   return (
@@ -100,8 +111,15 @@ function ClutteredShelfDiagram() {
   );
 }
 
-export function TransformationSection() {
+export function TransformationSection({
+  onSelectCategory,
+  onSelectProduct,
+}: TransformationSectionProps) {
   const [imgFailed, setImgFailed] = useState(false);
+  const pantryResetKit = PRODUCTS.find((item) => item.slug === 'pantry-reset-kit');
+  const upcomingResetCount = PRODUCTS.filter(
+    (item) => item.status === 'coming-soon' && item.filterCategories?.includes('reset')
+  ).length;
 
   return (
     <section
@@ -164,9 +182,42 @@ export function TransformationSection() {
               </div>
             </div>
 
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#1F2421]/10 pt-3.5 text-xs text-[#1F2421]/65">
-              <span>Featured tools: Stackable Pantry Bins + 2027 Reset Blueprint</span>
-              <span className="font-semibold text-[#2D4F3E]">Modular setup</span>
+            <div className="mt-4 flex flex-col gap-3 border-t border-[#1F2421]/10 pt-3.5 text-xs text-[#1F2421]/70">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span>
+                  Featured reset system: Stackable Pantry Bins +{' '}
+                  {pantryResetKit ? pantryResetKit.title : 'Pantry Reset Kit'}
+                </span>
+                <span className="font-semibold text-[#2D4F3E]">Modular setup</span>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2.5">
+                {pantryResetKit && (
+                  <button
+                    type="button"
+                    onClick={() => onSelectProduct(pantryResetKit)}
+                    className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-lg bg-[#2D4F3E] px-3.5 py-2 text-xs font-semibold text-[#FAF8F5] transition-colors duration-150 hover:bg-[#233F31] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D4F3E]"
+                  >
+                    <span>
+                      Explore {pantryResetKit.title} (
+                      {formatProductPrice(pantryResetKit.price, pantryResetKit.currency)})
+                    </span>
+                    <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  </button>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => onSelectCategory('reset', 'printables')}
+                  className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-lg border border-[#1F2421]/20 bg-[#EFECE6]/70 px-3.5 py-2 text-xs font-semibold text-[#1F2421] transition-colors duration-150 hover:border-[#1F2421]/40 hover:bg-[#EFECE6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D4F3E]"
+                >
+                  <span>
+                    {upcomingResetCount > 0
+                      ? `View All & Upcoming Reset Kits (${upcomingResetCount} Coming Soon)`
+                      : 'Browse Home Reset Picks'}
+                  </span>
+                </button>
+              </div>
             </div>
           </div>
 

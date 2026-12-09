@@ -9,12 +9,14 @@ import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { PainPoints } from './components/PainPoints';
+import { ProductDetail } from './components/ProductDetail';
 import { ProductShowcase } from './components/ProductShowcase';
 import { TransformationSection } from './components/TransformationSection';
 import {
   DIGITAL_PRODUCTS,
   PHYSICAL_PICKS,
   type FilterCategory,
+  type Product,
 } from './data/catalog';
 
 function normalizeCategoryParam(raw: string | null): FilterCategory | null {
@@ -67,6 +69,7 @@ export default function App() {
   const [selectedPickSlug, setSelectedPickSlug] = useState<string | null>(
     initialState.pickSlug
   );
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
 
   useEffect(() => {
     if (!initialState.shouldAutoScroll) return;
@@ -139,10 +142,14 @@ export default function App() {
           isAdminMode={initialState.isAdmin}
           onCategoryChange={(cat) => handleSelectCategory(cat)}
           onClearPick={handleClearPick}
+          onSelectProduct={setSelectedProduct}
         />
 
         {/* S — Sell the Vacation */}
-        <TransformationSection />
+        <TransformationSection
+          onSelectCategory={handleSelectCategory}
+          onSelectProduct={setSelectedProduct}
+        />
 
         {/* E — Explain Away Concerns */}
         <FaqSection />
@@ -150,6 +157,12 @@ export default function App() {
 
       {/* R — Reinforce & Mandatory FTC Disclosure */}
       <Footer onSelectCategory={handleSelectCategory} />
+
+      <ProductDetail
+        product={selectedProduct}
+        isAdminMode={initialState.isAdmin}
+        onClose={() => setSelectedProduct(null)}
+      />
     </div>
   );
 }
