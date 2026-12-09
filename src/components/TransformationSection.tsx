@@ -191,12 +191,12 @@ export function TransformationSection({
                 <span className="font-semibold text-[#2D4F3E]">Modular setup</span>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2.5">
+              <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
                 {pantryResetKit && (
                   <button
                     type="button"
                     onClick={() => onSelectProduct(pantryResetKit)}
-                    className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-lg bg-[#2D4F3E] px-3.5 py-2 text-xs font-semibold text-[#FAF8F5] transition-colors duration-150 hover:bg-[#233F31] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D4F3E]"
+                    className="inline-flex min-h-[42px] w-full cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-[#2D4F3E] px-3.5 py-2 text-xs font-semibold text-[#FAF8F5] transition-colors duration-150 hover:bg-[#233F31] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D4F3E] sm:w-auto"
                   >
                     <span>
                       Explore {pantryResetKit.title} (
@@ -209,11 +209,11 @@ export function TransformationSection({
                 <button
                   type="button"
                   onClick={() => onSelectCategory('reset', 'printables')}
-                  className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-lg border border-[#1F2421]/20 bg-[#EFECE6]/70 px-3.5 py-2 text-xs font-semibold text-[#1F2421] transition-colors duration-150 hover:border-[#1F2421]/40 hover:bg-[#EFECE6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D4F3E]"
+                  className="inline-flex min-h-[42px] w-full cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-[#1F2421]/20 bg-[#EFECE6]/70 px-3.5 py-2 text-xs font-semibold text-[#1F2421] transition-colors duration-150 hover:border-[#1F2421]/40 hover:bg-[#EFECE6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D4F3E] sm:w-auto"
                 >
                   <span>
                     {upcomingResetCount > 0
-                      ? `View All & Upcoming Reset Kits (${upcomingResetCount} Coming Soon)`
+                      ? `Browse Reset & Upcoming Kits (${upcomingResetCount} Coming Soon)`
                       : 'Browse Home Reset Picks'}
                   </span>
                 </button>

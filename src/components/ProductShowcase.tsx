@@ -334,9 +334,6 @@ export function ProductShowcase({
   const filteredDigital = PRODUCTS.filter((item) =>
     matchesDigitalCategory(item, activeCategory)
   );
-  const activeTabLabel =
-    FILTER_TABS.find((tab) => tab.id === activeCategory)?.label ?? 'All Picks';
-  const totalInActiveView = filteredPhysical.length + filteredDigital.length;
   const publishedDigitalCount = filteredDigital.filter(
     (product) => product.status === 'published'
   ).length;
@@ -433,8 +430,7 @@ export function ProductShowcase({
               </div>
               <span className="shrink-0 text-xs font-medium tabular-nums text-[#1F2421]/60">
                 Showing {filteredPhysical.length} of {PHYSICAL_PICKS.length} Amazon{' '}
-                {filteredPhysical.length === 1 ? 'pick' : 'picks'} ({totalInActiveView} total in{' '}
-                {activeTabLabel})
+                {filteredPhysical.length === 1 ? 'pick' : 'picks'}
               </span>
             </div>
 

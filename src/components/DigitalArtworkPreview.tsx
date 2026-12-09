@@ -30,7 +30,7 @@ export function DigitalArtworkPreview({
           aria-hidden="true"
         >
           {/* Page 1: Checklist */}
-          <div className="flex flex-col justify-between rounded-[3px] border border-[#1F2421]/15 bg-[#FAF8F5] p-2 shadow-xs">
+          <div className="flex min-w-0 flex-col justify-between rounded-[3px] border border-[#1F2421]/15 bg-[#FAF8F5] p-2 shadow-xs">
             <div className="border-b border-[#1F2421]/10 pb-1 text-[7px] font-bold tracking-[0.08em] text-[#2D4F3E]">
               01 CHECKLIST
             </div>
@@ -52,7 +52,7 @@ export function DigitalArtworkPreview({
           </div>
 
           {/* Page 2: Shelf Plan */}
-          <div className="flex -translate-y-1 flex-col justify-between rounded-[3px] border border-[#1F2421]/15 bg-[#FAF8F5] p-2 shadow-xs">
+          <div className="flex min-w-0 -translate-y-1 flex-col justify-between rounded-[3px] border border-[#1F2421]/15 bg-[#FAF8F5] p-2 shadow-xs">
             <div className="border-b border-[#1F2421]/10 pb-1 text-[7px] font-bold tracking-[0.08em] text-[#B86B4B]">
               02 SHELF PLAN
             </div>
@@ -71,7 +71,7 @@ export function DigitalArtworkPreview({
           </div>
 
           {/* Page 3: Container Sizing */}
-          <div className="flex flex-col justify-between rounded-[3px] border border-[#1F2421]/15 bg-[#FAF8F5] p-2 shadow-xs">
+          <div className="flex min-w-0 flex-col justify-between rounded-[3px] border border-[#1F2421]/15 bg-[#FAF8F5] p-2 shadow-xs">
             <div className="border-b border-[#1F2421]/10 pb-1 text-[7px] font-bold tracking-[0.08em] text-[#2D4F3E]">
               03 SIZING
             </div>
@@ -84,7 +84,7 @@ export function DigitalArtworkPreview({
           </div>
 
           {/* Page 4: Labels */}
-          <div className="flex flex-col justify-between rounded-[3px] border border-[#1F2421]/15 bg-[#FAF8F5] p-2 shadow-xs">
+          <div className="flex min-w-0 flex-col justify-between rounded-[3px] border border-[#1F2421]/15 bg-[#FAF8F5] p-2 shadow-xs">
             <div className="border-b border-[#1F2421]/10 pb-1 text-[7px] font-bold tracking-[0.08em] text-[#B86B4B]">
               04 LABELS
             </div>
@@ -106,7 +106,7 @@ export function DigitalArtworkPreview({
           </div>
 
           {/* Page 5: Inventory */}
-          <div className="flex -translate-y-1 flex-col justify-between rounded-[3px] border border-[#1F2421]/15 bg-[#FAF8F5] p-2 shadow-xs">
+          <div className="flex min-w-0 -translate-y-1 flex-col justify-between rounded-[3px] border border-[#1F2421]/15 bg-[#FAF8F5] p-2 shadow-xs">
             <div className="border-b border-[#1F2421]/10 pb-1 text-[7px] font-bold tracking-[0.08em] text-[#2D4F3E]">
               05 INVENTORY
             </div>
@@ -128,7 +128,7 @@ export function DigitalArtworkPreview({
           </div>
 
           {/* Page 6: Restock */}
-          <div className="flex flex-col justify-between rounded-[3px] border border-[#1F2421]/15 bg-[#FAF8F5] p-2 shadow-xs">
+          <div className="flex min-w-0 flex-col justify-between rounded-[3px] border border-[#1F2421]/15 bg-[#FAF8F5] p-2 shadow-xs">
             <div className="border-b border-[#1F2421]/10 pb-1 text-[7px] font-bold tracking-[0.08em] text-[#B86B4B]">
               06 RESTOCK
             </div>
