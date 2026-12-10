@@ -46,12 +46,14 @@ export function ProductCover({
         <img
           src={product.image}
           alt={product.imageAlt ?? product.title}
-          width={1200}
-          height={896}
+          width={product.imageFit === 'contain' ? 670 : 1200}
+          height={product.imageFit === 'contain' ? 1005 : 896}
           loading="lazy"
           decoding="async"
           onError={() => setImgFailed(true)}
-          className="aspect-[4/3] h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+          className={`aspect-[4/3] h-full w-full transition-transform duration-300 group-hover:scale-[1.03] ${
+            product.imageFit === 'contain' ? 'bg-[#EAE3D7] object-contain p-2' : 'object-cover'
+          }`}
         />
       ) : (
         <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#EFECE6] to-[#DFD9CE] p-6 text-center">

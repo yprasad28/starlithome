@@ -25,6 +25,7 @@ import linenLampImg from '../assets/images/linen_pleated_lamp_1796478662288.jpg'
 import magneticSpiceRackImg from '../assets/images/magnetic_spice_rack_1796144165300.jpg';
 import pantryBinsImg from '../assets/images/pantry_bins_organizer_1796144160077.jpg';
 import undersinkOrganizerImg from '../assets/images/undersink_pullout_organizer_1796144161163.jpg';
+import winterHolidayCoverImg from '../assets/images/winter_holiday_prints_cover.jpg';
 
 export type FilterCategory = 'all' | 'kitchen' | 'reset' | 'printables';
 
@@ -62,6 +63,7 @@ export interface Product {
   currency: string;
   image: string;
   imageAlt?: string;
+  imageFit?: 'cover' | 'contain';
   category: ProductCategory;
   status: ProductStatus;
   gumroadUrl?: string;
@@ -321,6 +323,36 @@ export const PRODUCTS: Product[] = [
       'Page 4: Minimalist printable dry-goods pantry labels',
       'Page 5: Pantry inventory & restocking tracker',
       'Page 6: Weekly quick-reset & rotation guide',
+    ],
+  },
+  {
+    id: 'winter-holiday-prints',
+    slug: 'winter-holiday-prints',
+    title: 'Winter & Holiday Art Print Collection — Vintage 3-Print Set',
+    description:
+      '4-page printable PDF with three vintage holiday illustrations on US Letter (8.5 × 11 in) sheets and trim guidance for 8 × 10 in frames.',
+    price: 4.99,
+    currency: 'USD',
+    image: winterHolidayCoverImg,
+    imageAlt:
+      'Cozy Christmas in 5 Minutes 3-piece vintage printable art set showing framed evergreen wreath, winter evergreen tree, and heirloom gift boxes',
+    imageFit: 'contain',
+    category: 'Printable Wall Art',
+    status: 'published',
+    gumroadUrl: 'https://starlithome.gumroad.com/l/htdivz',
+    featured: true,
+    filterCategories: ['printables', 'reset'],
+    format: '4 Printable Pages · Instant PDF',
+    highlights: [
+      '3 vintage holiday illustrations + printing guide',
+      'US Letter (8.5 × 11 in) with 8 × 10 in trim marks',
+      'Instant 300 DPI digital PDF download',
+    ],
+    includedPages: [
+      'Page 1: Winter Evergreen Tree with Ribbon (8 × 10 in trim guide)',
+      'Page 2: Heirloom Holiday Gift Boxes (8 × 10 in trim guide)',
+      'Page 3: Evergreen Wreath & Brass Bell (8 × 10 in trim guide)',
+      'Page 4: Cover & Printing Guide (100% scale, 200–300 gsm paper tips)',
     ],
   },
   {
