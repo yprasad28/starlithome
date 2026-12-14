@@ -26,6 +26,7 @@ import magneticSpiceRackImg from '../assets/images/magnetic_spice_rack_179614416
 import pantryBinsImg from '../assets/images/pantry_bins_organizer_1796144160077.jpg';
 import undersinkOrganizerImg from '../assets/images/undersink_pullout_organizer_1796144161163.jpg';
 import winterHolidayCoverImg from '../assets/images/winter_holiday_prints_cover.jpg';
+import minimalistLineArtCoverImg from '../assets/images/minimalist_line_art_3print_set.jpg';
 
 export type FilterCategory = 'all' | 'kitchen' | 'reset' | 'printables';
 
@@ -353,6 +354,36 @@ export const PRODUCTS: Product[] = [
       'Page 2: Heirloom Holiday Gift Boxes (8 × 10 in trim guide)',
       'Page 3: Evergreen Wreath & Brass Bell (8 × 10 in trim guide)',
       'Page 4: Cover & Printing Guide (100% scale, 200–300 gsm paper tips)',
+    ],
+  },
+  {
+    id: 'minimalist-line-art-set',
+    slug: 'minimalist-line-art-set',
+    title: 'DIY Minimalist Line Art — 3-Piece Printable Gallery Wall Set',
+    description:
+      'Coordinating 3-piece minimalist line art gallery wall set (Morning Stillness, Quiet Growth, Slow Rituals) in soothing warm terracotta, sage, and neutral tones.',
+    price: 4.99,
+    currency: 'USD',
+    image: minimalistLineArtCoverImg,
+    imageAlt:
+      'Three framed minimalist line art prints reading Morning Stillness, Quiet Growth, and Slow Rituals in warm terracotta and sage tones',
+    imageFit: 'contain',
+    category: 'Printable Wall Art',
+    status: 'published',
+    gumroadUrl: 'https://starlithome.gumroad.com/l/cjnhoj',
+    featured: true,
+    filterCategories: ['printables', 'reset'],
+    format: '3-Piece Printable Set · Instant PDF',
+    highlights: [
+      'Morning Stillness, Quiet Growth & Slow Rituals',
+      'Warm terracotta, sage, and neutral organic tones',
+      'Instant digital download for gallery wall framing',
+    ],
+    includedPages: [
+      'Print 1: Morning Stillness — minimal coffee ritual line art',
+      'Print 2: Quiet Growth — botanical foliage with sage & terracotta accents',
+      'Print 3: Slow Rituals — pour-over carafe & teacup line art',
+      'Coordinating 3-piece gallery wall set (instant digital download)',
     ],
   },
   {
