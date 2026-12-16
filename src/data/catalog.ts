@@ -27,6 +27,7 @@ import pantryBinsImg from '../assets/images/pantry_bins_organizer_1796144160077.
 import undersinkOrganizerImg from '../assets/images/undersink_pullout_organizer_1796144161163.jpg';
 import winterHolidayCoverImg from '../assets/images/winter_holiday_prints_cover.jpg';
 import minimalistLineArtCoverImg from '../assets/images/minimalist_line_art_3print_set.jpg';
+import neutralBotanical3PrintCoverImg from '../assets/images/neutral_botanical_3print_set.jpg';
 
 export type FilterCategory = 'all' | 'kitchen' | 'reset' | 'printables';
 
@@ -384,6 +385,36 @@ export const PRODUCTS: Product[] = [
       'Print 2: Quiet Growth — botanical foliage with sage & terracotta accents',
       'Print 3: Slow Rituals — pour-over carafe & teacup line art',
       'Coordinating 3-piece gallery wall set (instant digital download)',
+    ],
+  },
+  {
+    id: 'neutral-botanical-triptych',
+    slug: 'neutral-botanical-triptych',
+    title: 'Neutral Botanical Wall Art Set of 3 | Minimalist Floral Printable Gallery Wall Prints',
+    description:
+      'Delicate terracotta, ivory, and sage wildflower illustrations on soft warm parchment tones—high-resolution printable files for an instant living room, bedroom, or entryway refresh.',
+    price: 5.99,
+    currency: 'USD',
+    image: neutralBotanical3PrintCoverImg,
+    imageAlt:
+      'Neutral Botanical Wall Art Set of 3 framed prints featuring terracotta poppies, ivory wildflowers, and sage eucalyptus over a cream sofa',
+    imageFit: 'contain',
+    category: 'Printable Wall Art',
+    status: 'published',
+    gumroadUrl: 'https://starlithome.gumroad.com/l/rtiidi',
+    featured: true,
+    filterCategories: ['printables', 'reset'],
+    format: 'Set of 3 Printables · Instant Download',
+    highlights: [
+      '3 coordinating terracotta & ivory botanical prints',
+      'High-resolution files for matte paper printing',
+      'Cozy neutral, modern organic & Scandinavian style',
+    ],
+    includedPages: [
+      'Print 1: Left Wildflower & Eucalyptus Bouquet on warm parchment',
+      'Print 2: Center Terracotta Poppy & Ivory Meadow Study',
+      'Print 3: Right Botanical Stem & Blossom Arrangement',
+      'Instant high-resolution digital download (no physical prints shipped)',
     ],
   },
   {
