@@ -28,6 +28,7 @@ import undersinkOrganizerImg from '../assets/images/undersink_pullout_organizer_
 import winterHolidayCoverImg from '../assets/images/winter_holiday_prints_cover.jpg';
 import minimalistLineArtCoverImg from '../assets/images/minimalist_line_art_3print_set.jpg';
 import neutralBotanical3PrintCoverImg from '../assets/images/neutral_botanical_3print_set.jpg';
+import texturedHeart3PrintCoverImg from '../assets/images/textured_heart_3print_set.jpg';
 
 export type FilterCategory = 'all' | 'kitchen' | 'reset' | 'printables';
 
@@ -414,6 +415,36 @@ export const PRODUCTS: Product[] = [
       'Print 1: Left Wildflower & Eucalyptus Bouquet on warm parchment',
       'Print 2: Center Terracotta Poppy & Ivory Meadow Study',
       'Print 3: Right Botanical Stem & Blossom Arrangement',
+      'Instant high-resolution digital download (no physical prints shipped)',
+    ],
+  },
+  {
+    id: 'botanical-heart-triptych',
+    slug: 'botanical-heart-triptych',
+    title: 'Botanical Heart Wall Art Set of 3 | Romantic Terracotta & Blush Printable Gallery Prints',
+    description:
+      'Painterly terracotta, crimson, and blush heart bouquets on warm cream parchment backgrounds—a set of 3 coordinating printables for bedrooms, living rooms, or nurseries.',
+    price: 5.99,
+    currency: 'USD',
+    image: texturedHeart3PrintCoverImg,
+    imageAlt:
+      'Textured Heart Wall Art Set of 3 framed prints showing painterly terracotta, crimson, and blush hearts above a warm neutral bed',
+    imageFit: 'contain',
+    category: 'Printable Wall Art',
+    status: 'published',
+    gumroadUrl: 'https://starlithome.gumroad.com/l/wrhhsk',
+    featured: true,
+    filterCategories: ['printables', 'reset'],
+    format: 'Set of 3 Printables · Instant Download',
+    highlights: [
+      '3 painterly terracotta, crimson & blush heart prints',
+      'Warm cream parchment backdrop for cozy neutrals',
+      'High-resolution digital download for matte printing',
+    ],
+    includedPages: [
+      'Print 1: Painterly Heart Bouquet with delicate botanical stems',
+      'Print 2: Layered Impasto Cream & Terracotta Hearts Cluster',
+      'Print 3: Cascading Crimson & Blush Heart Stem Study',
       'Instant high-resolution digital download (no physical prints shipped)',
     ],
   },
