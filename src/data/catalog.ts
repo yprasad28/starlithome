@@ -490,7 +490,7 @@ export const PRODUCTS: Product[] = [
     currency: 'USD',
     image: texturedHeartEntrywayCoverImg,
     imageAlt:
-      'Textured Heart Wall Art Minimalist Valentine Printable Set of 3 showing blush, terracotta, and burgundy impasto heart frames above a cane console',
+      'Neutral Nursery Wall Art Set of 3 Safari Animal Prints featuring giraffe, lion, and zebra framed above a wood toddler bed',
     imageFit: 'contain',
     category: 'Printable Wall Art',
     status: 'published',
