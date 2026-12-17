@@ -29,6 +29,7 @@ import winterHolidayCoverImg from '../assets/images/winter_holiday_prints_cover.
 import minimalistLineArtCoverImg from '../assets/images/minimalist_line_art_3print_set.jpg';
 import neutralBotanical3PrintCoverImg from '../assets/images/neutral_botanical_3print_set.jpg';
 import texturedHeart3PrintCoverImg from '../assets/images/textured_heart_3print_set.jpg';
+import neutralValentine3PrintCoverImg from '../assets/images/neutral_valentine_3print_set.jpg';
 
 export type FilterCategory = 'all' | 'kitchen' | 'reset' | 'printables';
 
@@ -446,6 +447,36 @@ export const PRODUCTS: Product[] = [
       'Print 2: Layered Impasto Cream & Terracotta Hearts Cluster',
       'Print 3: Cascading Crimson & Blush Heart Stem Study',
       'Instant high-resolution digital download (no physical prints shipped)',
+    ],
+  },
+  {
+    id: 'neutral-valentine-triptych',
+    slug: 'neutral-valentine-triptych',
+    title: "Neutral Valentine's Day Wall Art Set of 3 | Impasto Heart Prints",
+    description:
+      'Modern textured palette-knife impasto heart wall art set of 3 in warm cream, dusty terracotta, and muted rose on neutral linen—includes 5 scalable 300 DPI print ratios.',
+    price: 5.99,
+    currency: 'USD',
+    image: neutralValentine3PrintCoverImg,
+    imageAlt:
+      "Neutral Valentine's Wall Art Set of 3 framed prints showing textured impasto hearts in cream, terracotta, and dusty rose above a neutral sofa",
+    imageFit: 'contain',
+    category: 'Printable Wall Art',
+    status: 'published',
+    gumroadUrl: 'https://starlithome.gumroad.com/l/qfdoa',
+    featured: true,
+    filterCategories: ['printables', 'reset'],
+    format: 'Set of 3 · 5 Ratios · 300 DPI',
+    highlights: [
+      '3 palette-knife impasto heart prints on neutral linen',
+      '5 scalable 300 DPI print ratios for easy framing',
+      'Warm cream, dusty terracotta & muted rose tones',
+    ],
+    includedPages: [
+      'Print 1: Ascending Dusty Rose, Terracotta & Cream Impasto Hearts',
+      'Print 2: Center Impasto Heart Bouquet with botanical stems',
+      'Print 3: Cascading Soft Blush & Warm Taupe Palette-Knife Hearts',
+      '5 scalable 300 DPI print ratios (instant digital download)',
     ],
   },
   {
