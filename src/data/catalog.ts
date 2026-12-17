@@ -30,6 +30,7 @@ import minimalistLineArtCoverImg from '../assets/images/minimalist_line_art_3pri
 import neutralBotanical3PrintCoverImg from '../assets/images/neutral_botanical_3print_set.jpg';
 import texturedHeart3PrintCoverImg from '../assets/images/textured_heart_3print_set.jpg';
 import neutralValentine3PrintCoverImg from '../assets/images/neutral_valentine_3print_set.jpg';
+import texturedHeartEntrywayCoverImg from '../assets/images/textured_impasto_heart_entryway_trio.jpg';
 
 export type FilterCategory = 'all' | 'kitchen' | 'reset' | 'printables';
 
@@ -477,6 +478,36 @@ export const PRODUCTS: Product[] = [
       'Print 2: Center Impasto Heart Bouquet with botanical stems',
       'Print 3: Cascading Soft Blush & Warm Taupe Palette-Knife Hearts',
       '5 scalable 300 DPI print ratios (instant digital download)',
+    ],
+  },
+  {
+    id: 'textured-heart-entryway-trio',
+    slug: 'textured-heart-entryway-trio',
+    title: 'Textured Heart Wall Art | Minimalist Valentine Printable Set of 3',
+    description:
+      'Minimalist palette-knife impasto heart painting trio in warm earthy terracotta, blush, and deep burgundy—300 DPI digital download with 5 standard framing ratios for entryway consoles or living rooms.',
+    price: 4.99,
+    currency: 'USD',
+    image: texturedHeartEntrywayCoverImg,
+    imageAlt:
+      'Textured Heart Wall Art Minimalist Valentine Printable Set of 3 showing blush, terracotta, and burgundy impasto heart frames above a cane console',
+    imageFit: 'contain',
+    category: 'Printable Wall Art',
+    status: 'published',
+    gumroadUrl: 'https://starlithome.gumroad.com/l/cqxsti',
+    featured: true,
+    filterCategories: ['printables', 'reset'],
+    format: 'Set of 3 · 5 Ratios · 300 DPI',
+    highlights: [
+      'Earthy blush, terracotta & deep burgundy heart trio',
+      '5 standard 300 DPI framing ratios included',
+      'Print at home or local print shop instantly',
+    ],
+    includedPages: [
+      'Print 1: Soft Blush & Cream Palette-Knife Heart with fine charcoal sketch',
+      'Print 2: Warm Earthy Terracotta Impasto Heart Study',
+      'Print 3: Deep Burgundy Impasto Heart on warm linen ground',
+      '5 standard 300 DPI framing ratios (instant digital download)',
     ],
   },
   {

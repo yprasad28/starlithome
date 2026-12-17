@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Textured Heart Wall Art — Minimalist Valentine Printable Set of 3 — Starlit Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-page: #FAF8F5;
+      --bg-surface: #EFECE6;
+      --bg-accent: #E8E0D6;
+      --bg-card: #FFFFFF;
+      --text-primary: #1F2421;
+      --text-muted: #525954;
+      --sage: #A3AA98;
+      --sage-deep: #2D4F3E;
+      --sage-deep-hover: #233F31;
+      --cta-text: #FAF8F5;
+      --terracotta: #9E5538;
+      --border: rgba(31, 36, 33, 0.12);
+      --shadow: 0 12px 32px rgba(31, 36, 33, 0.07);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg-page: #161917;
+        --bg-surface: #1F2421;
+        --bg-accent: #2A302C;
+        --bg-card: #222824;
+        --text-primary: #FAF8F5;
+        --text-muted: #C9C6BE;
+        --sage: #A3AA98;
+        --sage-deep: #A3AA98;
+        --sage-deep-hover: #B8BFAD;
+        --cta-text: #161917;
+        --terracotta: #DDA186;
+        --border: rgba(250, 248, 245, 0.14);
+        --shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg-page: #161917;
+      --bg-surface: #1F2421;
+      --bg-accent: #2A302C;
+      --bg-card: #222824;
+      --text-primary: #FAF8F5;
+      --text-muted: #C9C6BE;
+      --sage: #A3AA98;
+      --sage-deep: #A3AA98;
+      --sage-deep-hover: #B8BFAD;
+      --cta-text: #161917;
+      --terracotta: #DDA186;
+      --border: rgba(250, 248, 245, 0.14);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-serif {
+      font-family: "Cormorant Garamond", Georgia, Cambria, "Times New Roman", serif;
+      letter-spacing: -0.01em;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--bg-page);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 64px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.65rem;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .brand-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
+    .brand-sub {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      border-left: 1px solid var(--border);
+      padding-left: 0.65rem;
+    }
+
+    .header-nav {
+      display: none;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .header-nav a {
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .header-nav a:hover {
+      color: var(--text-primary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 0 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--sage);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 48px;
+      padding: 0.75rem 1.5rem;
+      border: 0;
+      border-radius: 0.55rem;
+      background-color: var(--sage-deep);
+      color: var(--cta-text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--sage-deep-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0.75rem 1.35rem;
+      border: 1px solid var(--border);
+      border-radius: 0.55rem;
+      background-color: transparent;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-surface);
+    }
+
+    .btn-compact {
+      min-height: 40px;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+    }
+
+    .hero {
+      padding: 3rem 0 4rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-accent);
+      color: var(--terracotta);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      margin: 1.15rem 0 0;
+      font-size: clamp(2.15rem, 4.5vw, 3.35rem);
+      font-weight: 600;
+      line-height: 1.08;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1.25rem;
+      margin-top: 1.1rem;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .price-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-desc {
+      margin: 1.2rem 0 0;
+      max-width: 58ch;
+      font-size: 1.02rem;
+      color: var(--text-muted);
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-top: 1.75rem;
+    }
+
+    .trust-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      margin-top: 1.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .sage-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background-color: var(--sage);
+      flex-shrink: 0;
+    }
+
+    .cover-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 0.9rem;
+      box-shadow: var(--shadow);
+    }
+
+    .cover-frame {
+      overflow: hidden;
+      border-radius: 0.7rem;
+      background-color: var(--bg-accent);
+      border: 1px solid var(--border);
+    }
+
+    .cover-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 2 / 3;
+      object-fit: cover;
+    }
+
+    .cover-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 0.25rem 0.2rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .section {
+      padding: 4rem 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-alt {
+      background-color: var(--bg-surface);
+    }
+
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 2.25rem;
+    }
+
+    .section-title {
+      margin: 0.65rem 0 0;
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    .section-subtitle {
+      margin: 0.75rem 0 0;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    .pages-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    .page-card {
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 0.9rem;
+      padding: 1.25rem;
+    }
+
+    .page-preview {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 4 / 3;
+      border-radius: 0.6rem;
+      background-color: var(--bg-accent);
+      border: 1px solid var(--border);
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .page-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+    }
+
+    .page-card h3 {
+      margin: 0.4rem 0 0;
+      font-size: 1.4rem;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .page-card p {
+      margin: 0.55rem 0 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .spec-strip {
+      margin-top: 1.75rem;
+      padding: 1.15rem 1.35rem;
+      border-radius: 0.8rem;
+      background-color: var(--bg-accent);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 2rem;
+      justify-content: space-between;
+      font-size: 0.88rem;
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .steps-list {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .step-card {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      padding: 1.2rem;
+      border-radius: 0.85rem;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background-color: var(--sage-deep);
+      color: var(--cta-text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .step-card h3 {
+      margin: 0;
+      font-size: 1.28rem;
+      font-weight: 600;
+    }
+
+    .step-card p {
+      margin: 0.35rem 0 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    details.faq-item {
+      border: 1px solid var(--border);
+      border-radius: 0.8rem;
+      background-color: var(--bg-surface);
+      padding: 1rem 1.2rem;
+    }
+
+    details.faq-item summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.faq-item summary::after {
+      content: "+";
+      font-size: 1.15rem;
+      color: var(--terracotta);
+      font-weight: 600;
+    }
+
+    details.faq-item[open] summary::after {
+      content: "−";
+    }
+
+    details.faq-item p {
+      margin: 0.75rem 0 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .cta-banner {
+      background-color: var(--bg-accent);
+      border: 1px solid var(--border);
+      border-radius: 1.1rem;
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    .cta-banner h2 {
+      margin: 0;
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      font-weight: 600;
+    }
+
+    .cta-banner p {
+      margin: 0.45rem 0 0;
+      color: var(--text-muted);
+      max-width: 56ch;
+      font-size: 0.95rem;
+    }
+
+    .site-footer {
+      background-color: #1F2421;
+      color: #FAF8F5;
+      padding: 2.75rem 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .footer-note {
+      margin: 0.4rem 0 0;
+      font-size: 0.84rem;
+      color: rgba(250, 248, 245, 0.72);
+    }
+
+    .footer-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-height: 44px;
+      padding: 0.55rem 1.2rem;
+      border-radius: 999px;
+      background-color: #FAF8F5;
+      color: #1F2421;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .footer-link:hover {
+      background-color: #E8E0D6;
+    }
+
+    @media (min-width: 640px) {
+      .trust-row {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .pages-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (min-width: 860px) {
+      .header-nav {
+        display: flex;
+      }
+
+      .hero {
+        padding: 4.25rem 0 5rem;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 3.25rem;
+      }
+
+      .split-grid {
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 2.75rem;
+      }
+
+      .cta-banner {
+        flex-direction: row;
+        align-items: center;
+        padding: 2.5rem;
+      }
+
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Starlit Home — Tiblockspot">
+        <span class="brand-title">STARLIT HOME</span>
+        <span class="brand-sub">Impasto Trio</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Page sections">
+        <a href="#included">What’s Included</a>
+        <a href="#printing-tips">Printing Tips</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="theme-btn" aria-label="Toggle color theme">
+          Dark Mode
+        </button>
+        <button type="button" data-gumroad-action="buy" class="btn-primary btn-compact">
+          Get Instant Trio
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Starlit Home · Curated by Tiblockspot</span>
+          <h1 class="hero-title" data-gumroad-field="name">
+            Textured Heart Wall Art — Minimalist Valentine Printable Set of 3
+          </h1>
+
+          <div class="meta-strip">
+            <span class="price-pill" data-gumroad-field="price">$4.99</span>
+            <span>Set of 3 · 5 Standard 300 DPI Ratios</span>
+            <span>·</span>
+            <span data-gumroad-field="rating">Be the first to review</span>
+          </div>
+
+          <p class="hero-desc" data-gumroad-field="description">
+            Elevate your entryway console table with textured impasto heart printable art. This
+            minimalist palette-knife heart painting trio blends warm earthy terracotta, soft blush,
+            and deep burgundy—delivered as a high-resolution 300 DPI digital download with 5
+            standard framing ratios from Starlit Home.
+          </p>
+
+          <div class="hero-ctas">
+            <button type="button" data-gumroad-action="buy" class="btn-primary">
+              Download Instant 3-Print Set →
+            </button>
+            <a href="#included" class="btn-secondary">Preview All 3 Prints</a>
+          </div>
+
+          <div class="trust-row">
+            <div class="trust-item">
+              <span class="sage-dot" aria-hidden="true"></span>
+              <span>5 Standard 300 DPI Ratios</span>
+            </div>
+            <div class="trust-item">
+              <span class="sage-dot" aria-hidden="true"></span>
+              <span>Blush, Terracotta &amp; Burgundy</span>
+            </div>
+            <div class="trust-item">
+              <span class="sage-dot" aria-hidden="true"></span>
+              <span>Print at Home or Local Shop</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="cover-card" aria-label="Framed textured heart wall art trio preview">
+          <div class="cover-frame">
+            <img
+              src="https://public-files.gumroad.com/gl7xh0m9hdi4t9pak95ygjhj5npd"
+              alt="Three framed impasto heart wall art prints in soft blush, terracotta, and deep burgundy styled above a cane entryway console"
+              width="670"
+              height="1005"
+            />
+          </div>
+          <div class="cover-caption">
+            <span>Textured Heart Wall Art · Set of 3</span>
+            <span>5 Ratios · 300 DPI</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="included" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">What’s Included · Set of 3 · 5 Framing Ratios</span>
+          <h2 class="section-title">Three Impasto Palette-Knife Heart Studies</h2>
+          <p class="section-subtitle">
+            Each focal heart is layered with tactile brushwork and delicate charcoal sketch lines on
+            warm neutral backgrounds—formatted in 5 standard ratios for effortless framing.
+          </p>
+        </div>
+
+        <div class="pages-grid">
+          <article class="page-card">
+            <div class="page-preview" aria-hidden="true">
+              <svg viewBox="0 0 120 140" width="110" height="128">
+                <rect x="10" y="6" width="100" height="128" rx="3" fill="#FAF8F5" stroke="#B6997E" stroke-width="4" />
+                <rect x="20" y="16" width="80" height="108" fill="#EBD6CF" />
+                <path d="M60 94 C42 78 34 62 42 50 C49 41 58 46 60 54 C62 46 71 41 78 50 C86 62 78 78 60 94 Z" fill="#D4A498" stroke="#5E524C" stroke-width="1.2" />
+                <path d="M58 92 C48 76 44 64 49 55" fill="none" stroke="#EFE2DC" stroke-width="3" stroke-linecap="round" />
+              </svg>
+            </div>
+            <span class="page-badge">Print 01 · Left Frame</span>
+            <h3>Soft Blush &amp; Cream Heart</h3>
+            <p>
+              Warm blush-rose impasto strokes paired with creamy highlights and loose charcoal
+              contour lines.
+            </p>
+          </article>
+
+          <article class="page-card">
+            <div class="page-preview" aria-hidden="true">
+              <svg viewBox="0 0 120 140" width="110" height="128">
+                <rect x="10" y="6" width="100" height="128" rx="3" fill="#FAF8F5" stroke="#B6997E" stroke-width="4" />
+                <rect x="20" y="16" width="80" height="108" fill="#EAE1D4" />
+                <path d="M60 94 C42 78 34 62 42 50 C49 41 58 46 60 54 C62 46 71 41 78 50 C86 62 78 78 60 94 Z" fill="#C4785B" stroke="#5E524C" stroke-width="1.2" />
+                <path d="M63 58 C69 52 75 56 72 67" fill="none" stroke="#DF9E82" stroke-width="3.5" stroke-linecap="round" />
+              </svg>
+            </div>
+            <span class="page-badge">Print 02 · Center Frame</span>
+            <h3>Earthy Terracotta Heart</h3>
+            <p>
+              Rich sun-baked terracotta and clay palette-knife texture anchoring the center of your
+              console display.
+            </p>
+          </article>
+
+          <article class="page-card">
+            <div class="page-preview" aria-hidden="true">
+              <svg viewBox="0 0 120 140" width="110" height="128">
+                <rect x="10" y="6" width="100" height="128" rx="3" fill="#FAF8F5" stroke="#B6997E" stroke-width="4" />
+                <rect x="20" y="16" width="80" height="108" fill="#EAE2DA" />
+                <path d="M60 94 C42 78 34 62 42 50 C49 41 58 46 60 54 C62 46 71 41 78 50 C86 62 78 78 60 94 Z" fill="#7D2422" stroke="#4D3D3A" stroke-width="1.2" />
+                <path d="M51 58 C47 64 51 74 58 82" fill="none" stroke="#9B3B36" stroke-width="3" stroke-linecap="round" />
+              </svg>
+            </div>
+            <span class="page-badge">Print 03 · Right Frame</span>
+            <h3>Deep Burgundy Heart</h3>
+            <p>
+              Velvety deep crimson and oxblood brushstrokes adding grounded contrast on warm cream
+              parchment.
+            </p>
+          </article>
+        </div>
+
+        <div class="spec-strip">
+          <span><strong>Files:</strong> 3 Prints × 5 Standard 300 DPI Ratios</span>
+          <span><strong>Palette:</strong> Cream, Earthy Terracotta &amp; Deep Burgundy</span>
+          <span><strong>Ideal Spot:</strong> Entryway Console, Bedroom or Living Room</span>
+          <span><strong>Delivery:</strong> Instant digital download — no physical prints shipped</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="printing-tips" class="section">
+      <div class="container split-grid">
+        <div>
+          <span class="eyebrow">How It Works &amp; Printing Tips</span>
+          <h2 class="section-title">Print &amp; Frame Your Trio Today</h2>
+          <p class="section-subtitle">
+            This listing is an instant digital download only—no physical prints or frames are
+            shipped.
+          </p>
+
+          <div class="steps-list" style="margin-top: 1.5rem;">
+            <div class="step-card">
+              <span class="step-num">01</span>
+              <div>
+                <h3>Download Your 5 Framing Ratios</h3>
+                <p>
+                  Complete checkout on Gumroad to access high-resolution 300 DPI files formatted in
+                  5 standard framing ratios.
+                </p>
+              </div>
+            </div>
+
+            <div class="step-card">
+              <span class="step-num">02</span>
+              <div>
+                <h3>Print at 100% Scale on Matte Paper</h3>
+                <p>
+                  Print at home or at a local print shop at <strong>100% / Actual Size</strong> on
+                  <strong>200–300 gsm matte archival paper or heavyweight cardstock</strong> for
+                  tactile impasto depth without glare.
+                </p>
+              </div>
+            </div>
+
+            <div class="step-card">
+              <span class="step-num">03</span>
+              <div>
+                <h3>Style Above Your Entryway Console</h3>
+                <p>
+                  Hang in natural oak frames with crisp white mats above your entryway console,
+                  dresser, or sofa.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="faq">
+          <span class="eyebrow">Frequently Asked Questions</span>
+          <h2 class="section-title">Helpful Details Before You Print</h2>
+
+          <div class="faq-list" style="margin-top: 1.5rem;">
+            <details class="faq-item" open>
+              <summary>Are physical prints or wooden frames shipped?</summary>
+              <p>
+                No. This is an instant digital download only—no physical prints, frames, or styling
+                props are mailed.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>What frame sizes do the 5 ratios cover?</summary>
+              <p>
+                The 5 included 300 DPI ratios fit standard 2:3, 3:4, 4:5, 11×14, and ISO A4/A3
+                frames so you can print crisp artwork at home or locally.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>Which paper brings out the palette-knife texture?</summary>
+              <p>
+                We recommend 200–300 gsm matte archival paper or heavyweight cardstock to showcase
+                the thick impasto highlights and fine charcoal lines cleanly.
+              </p>
+            </details>
+          </div>
+        </div>
+      </div>
+
+      <div class="container" style="margin-top: 3rem;">
+        <div class="cta-banner">
+          <div>
+            <h2>Warm Entryway &amp; Seasonal Style in Minutes</h2>
+            <p>
+              Download the Textured Heart Wall Art trio in 5 300 DPI ratios and print &amp; frame
+              today.
+            </p>
+          </div>
+          <button type="button" data-gumroad-action="buy" class="btn-primary">
+            Get Instant Download →
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="brand-title" style="font-size: 1.2rem;">STARLIT HOME</strong>
+        <p class="footer-note">
+          Curated by Tiblockspot · Instant Digital Art &amp; Calm Home Printables
+        </p>
+      </div>
+
+      <a
+        href="https://starlithome.pages.dev/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="footer-link"
+      >
+        Visit Starlit Home Storefront ↗
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('theme-toggle');
+      if (!toggle) return;
+
+      var root = document.documentElement;
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var currentTheme = prefersDark ? 'dark' : 'light';
+
+      function syncLabel() {
+        toggle.textContent = currentTheme === 'dark' ? 'Light Mode' : 'Dark Mode';
+      }
+
+      syncLabel();
+
+      toggle.addEventListener('click', function () {
+        currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', currentTheme);
+        syncLabel();
+      });
+    })();
+  </script>
+</body>
+</html>
