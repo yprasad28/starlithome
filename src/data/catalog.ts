@@ -20,7 +20,6 @@
 
 import bambooDrawerImg from '../assets/images/bamboo_drawer_organizer_1796478664920.jpg';
 import glassSpiceJarsImg from '../assets/images/glass_spice_jars_1796478663218.jpg';
-import heroNeutralLivingImg from '../assets/images/hero_neutral_living_1796478663615.jpg';
 import linenLampImg from '../assets/images/linen_pleated_lamp_1796478662288.jpg';
 import magneticSpiceRackImg from '../assets/images/magnetic_spice_rack_1796144165300.jpg';
 import pantryBinsImg from '../assets/images/pantry_bins_organizer_1796144160077.jpg';
@@ -69,6 +68,7 @@ export interface Product {
   image: string;
   imageAlt?: string;
   imageFit?: 'cover' | 'contain';
+  imagePosition?: string;
   category: ProductCategory;
   status: ProductStatus;
   gumroadUrl?: string;
@@ -431,7 +431,8 @@ export const PRODUCTS: Product[] = [
     image: texturedHeart3PrintCoverImg,
     imageAlt:
       'Textured Heart Wall Art Set of 3 framed prints showing painterly terracotta, crimson, and blush hearts above a warm neutral bed',
-    imageFit: 'contain',
+    imageFit: 'cover',
+    imagePosition: 'object-[50%_38%]',
     category: 'Printable Wall Art',
     status: 'published',
     gumroadUrl: 'https://starlithome.gumroad.com/l/wrhhsk',
@@ -491,7 +492,8 @@ export const PRODUCTS: Product[] = [
     image: texturedHeartEntrywayCoverImg,
     imageAlt:
       'Neutral Nursery Wall Art Set of 3 Safari Animal Prints featuring giraffe, lion, and zebra framed above a wood toddler bed',
-    imageFit: 'contain',
+    imageFit: 'cover',
+    imagePosition: 'object-[50%_62%]',
     category: 'Printable Wall Art',
     status: 'published',
     gumroadUrl: 'https://starlithome.gumroad.com/l/cqxsti',
@@ -508,73 +510,6 @@ export const PRODUCTS: Product[] = [
       'Print 2: Cozy Lion Cub portrait in soft honey and clay tones',
       'Print 3: Playful Zebra illustration with neutral botanical accents',
       '5 scalable 300 DPI print ratios (instant digital download)',
-    ],
-  },
-  {
-    id: 'neutral-botanical-prints',
-    slug: 'botanical-prints',
-    title: 'Neutral Vintage Botanical Wall Art Set (6 Prints)',
-    description:
-      'Includes 5 print ratios (2:3, 3:4, 4:5, 11×14, and ISO A4) at 300 DPI for US, UK, CA, and AU frame sizes.',
-    price: 7,
-    currency: 'USD',
-    image: heroNeutralLivingImg,
-    imageAlt:
-      'Framed vintage botanical prints styled in a warm sunlit neutral living room corner',
-    category: 'Printable Wall Art',
-    status: 'coming-soon',
-    featured: true,
-    filterCategories: ['printables', 'reset'],
-    format: 'Instant ZIP Download',
-    artworkType: 'botanical-prints',
-    includedPages: [
-      '6 original botanical herbarium studies',
-      '300 DPI print-ready files',
-      'US, UK, CA & AU frame ratios (incl. A4)',
-    ],
-  },
-  {
-    id: 'home-reset-blueprint',
-    slug: 'home-reset-planner',
-    title: '2027 Home Reset & Pantry Declutter Blueprint',
-    description:
-      'Zone-by-zone declutter checklist, container sizing chart, and printable pantry inventory labels.',
-    price: 5,
-    currency: 'USD',
-    image: pantryBinsImg,
-    imageAlt:
-      'Organized pantry shelving illustrating the Home Reset & Pantry Declutter Blueprint',
-    category: 'Home Reset',
-    status: 'coming-soon',
-    filterCategories: ['reset', 'kitchen', 'printables'],
-    format: '12-Page Printable PDF',
-    artworkType: 'pantry-blueprint',
-    includedPages: [
-      'Zone-by-zone reset map',
-      'Container sizing reference chart',
-      '36 minimalist pantry labels',
-    ],
-  },
-  {
-    id: 'gallery-wall-guide',
-    slug: 'gallery-wall-guide',
-    title: 'Renter-Friendly Gallery Wall Layout Guide',
-    description:
-      'Measured spacing templates for hanging frames over sofas and beds using removable adhesive strips.',
-    price: 6,
-    currency: 'USD',
-    image: linenLampImg,
-    imageAlt:
-      'Warm neutral living accent styled for the Renter-Friendly Gallery Wall Layout Guide',
-    category: 'Printable Wall Art',
-    status: 'coming-soon',
-    filterCategories: ['printables', 'reset'],
-    format: 'Printable Templates',
-    artworkType: 'gallery-guide',
-    includedPages: [
-      'Zero-drill spacing templates',
-      'Sofa & bed proportion charts',
-      'Frame size pairing key',
     ],
   },
 ];

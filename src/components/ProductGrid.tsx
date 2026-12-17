@@ -81,7 +81,7 @@ export function ProductGrid({
         </div>
       )}
 
-      <div className="mt-7 grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:gap-7">
+      <div className="mt-7 grid grid-cols-1 items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
         {visibleProducts.map((product) => (
           <ProductCard
             key={product.id}

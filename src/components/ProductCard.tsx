@@ -34,7 +34,7 @@ export function ProductCover({
   }
 
   return (
-    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-[#1F2421]/10 bg-[#E8E3D9]">
+    <div className="relative aspect-[2/3] w-full overflow-hidden rounded-lg border border-[#1F2421]/10 bg-[#E8E3D9]">
       {!hideCopyButton && (
         <CopyPinLinkButton
           slug={product.slug}
@@ -46,13 +46,13 @@ export function ProductCover({
         <img
           src={product.image}
           alt={product.imageAlt ?? product.title}
-          width={product.imageFit === 'contain' ? 670 : 1200}
-          height={product.imageFit === 'contain' ? 1005 : 896}
+          width={682}
+          height={1024}
           loading="lazy"
           decoding="async"
           onError={() => setImgFailed(true)}
-          className={`aspect-[4/3] h-full w-full transition-transform duration-300 group-hover:scale-[1.03] ${
-            product.imageFit === 'contain' ? 'bg-[#EAE3D7] object-contain p-2' : 'object-cover'
+          className={`aspect-[2/3] h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03] ${
+            product.imagePosition ?? 'object-center'
           }`}
         />
       ) : (
@@ -107,7 +107,7 @@ interface ProductPurchaseCtaProps {
 
 export function ProductPurchaseCta({
   product,
-  className = 'w-full xl:flex-1',
+  className = 'w-full',
 }: ProductPurchaseCtaProps) {
   const purchaseState = getProductPurchaseState(product);
   const formattedPrice = formatProductPrice(product.price, product.currency);
@@ -226,12 +226,12 @@ export function ProductCard({
             <span className="font-semibold tabular-nums text-[#B86B4B]">{formattedPrice}</span>
           </div>
 
-          <div className="mt-3.5 flex flex-col gap-2.5 xl:flex-row xl:items-center">
+          <div className="mt-3.5 flex flex-col gap-2.5">
             <ProductPurchaseCta product={product} />
             <button
               type="button"
               onClick={() => onSelectProduct(product)}
-              className="inline-flex min-h-[44px] w-full shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-lg border border-[#1F2421]/20 bg-[#FAF8F5] px-4 py-2.5 text-sm font-semibold text-[#1F2421] transition-colors duration-150 hover:border-[#1F2421]/40 hover:bg-[#FAF8F5]/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D4F3E] xl:w-auto"
+              className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center whitespace-nowrap rounded-lg border border-[#1F2421]/20 bg-[#FAF8F5] px-4 py-2.5 text-sm font-semibold text-[#1F2421] transition-colors duration-150 hover:border-[#1F2421]/40 hover:bg-[#FAF8F5]/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D4F3E]"
             >
               View Details
             </button>
