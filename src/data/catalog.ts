@@ -481,11 +481,11 @@ export const PRODUCTS: Product[] = [
     ],
   },
   {
-    id: 'textured-heart-entryway-trio',
-    slug: 'textured-heart-entryway-trio',
-    title: 'Textured Heart Wall Art | Minimalist Valentine Printable Set of 3',
+    id: 'neutral-nursery-safari-prints',
+    slug: 'neutral-nursery-safari-prints',
+    title: 'Neutral Nursery Wall Art | Set of 3 Safari Animal Prints',
     description:
-      'Minimalist palette-knife impasto heart painting trio in warm earthy terracotta, blush, and deep burgundy—300 DPI digital download with 5 standard framing ratios for entryway consoles or living rooms.',
+      'Set of 3 warm neutral safari animal prints (giraffe, lion, and zebra) in soft terracotta, sand, and cream tones—high-res 300 DPI instant download with 5 print ratios included.',
     price: 4.99,
     currency: 'USD',
     image: texturedHeartEntrywayCoverImg,
@@ -499,15 +499,15 @@ export const PRODUCTS: Product[] = [
     filterCategories: ['printables', 'reset'],
     format: 'Set of 3 · 5 Ratios · 300 DPI',
     highlights: [
-      'Earthy blush, terracotta & deep burgundy heart trio',
-      '5 standard 300 DPI framing ratios included',
-      'Print at home or local print shop instantly',
+      '3 safari animal prints: giraffe, lion & zebra',
+      'High-res 300 DPI with 5 print ratios included',
+      'Warm neutral palette for nurseries & kids rooms',
     ],
     includedPages: [
-      'Print 1: Soft Blush & Cream Palette-Knife Heart with fine charcoal sketch',
-      'Print 2: Warm Earthy Terracotta Impasto Heart Study',
-      'Print 3: Deep Burgundy Impasto Heart on warm linen ground',
-      '5 standard 300 DPI framing ratios (instant digital download)',
+      'Print 1: Gentle Giraffe with botanical leaves on warm cream ground',
+      'Print 2: Cozy Lion Cub portrait in soft honey and clay tones',
+      'Print 3: Playful Zebra illustration with neutral botanical accents',
+      '5 scalable 300 DPI print ratios (instant digital download)',
     ],
   },
   {
