@@ -31,6 +31,7 @@ import texturedHeart3PrintCoverImg from '../assets/images/textured_heart_3print_
 import neutralValentine3PrintCoverImg from '../assets/images/neutral_valentine_3print_set.jpg';
 import texturedHeartEntrywayCoverImg from '../assets/images/textured_impasto_heart_entryway_trio.jpg';
 import neutralSafariNurseryCoverImg from '../assets/images/neutral_safari_nursery_3print_set.jpg';
+import sageSafariNurseryCoverImg from '../assets/images/sage_safari_nursery_3print_set.jpg';
 
 export type FilterCategory = 'all' | 'kitchen' | 'reset' | 'printables';
 
@@ -542,6 +543,37 @@ export const PRODUCTS: Product[] = [
       'Print 2: Friendly Lion in warm honey ochre & terracotta',
       'Print 3: Playful Zebra in soft neutral & muted sage tones',
       '5 scalable 300 DPI frame ratios (4×6 up to 24×36 in) + framing guide',
+    ],
+  },
+  {
+    id: 'sage-safari-nursery-trio',
+    slug: 'sage-safari-nursery-trio',
+    title: 'Sage & Neutral Safari Nursery Wall Art Set of 3 | Scandi Kids Room Prints',
+    description:
+      'Calm Scandi folk-art safari wall art set of 3 featuring a stylized giraffe on muted sage, gentle lion on warm sand, and playful zebra on soft taupe—300 DPI instant download with 5 scalable frame ratios.',
+    price: 4.99,
+    currency: 'USD',
+    image: sageSafariNurseryCoverImg,
+    imageAlt:
+      'Sage & Neutral Safari Nursery Wall Art Set of 3 framed prints showing a giraffe on muted sage, lion on warm sand, and zebra on soft taupe above a storage bench',
+    imageFit: 'cover',
+    imagePosition: 'object-[50%_58%]',
+    category: 'Printable Wall Art',
+    status: 'published',
+    gumroadUrl: 'https://starlithome.gumroad.com/l/nqwjt',
+    featured: true,
+    filterCategories: ['printables', 'reset'],
+    format: 'Set of 3 · 5 Ratios · 300 DPI',
+    highlights: [
+      'Muted sage, warm sand & soft taupe palette',
+      'Stylized giraffe, gentle lion & playful zebra trio',
+      '5 scalable 300 DPI ratios for nurseries & playrooms',
+    ],
+    includedPages: [
+      'Print 1: Stylized Giraffe on muted sage with botanical accents',
+      'Print 2: Gentle Lion on warm sand with tiny rainbow & clouds',
+      'Print 3: Playful Zebra on soft taupe with neutral foliage',
+      '5 scalable 300 DPI frame ratios (instant digital download)',
     ],
   },
 ];
