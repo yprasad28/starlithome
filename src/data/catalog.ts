@@ -30,6 +30,7 @@ import neutralBotanical3PrintCoverImg from '../assets/images/neutral_botanical_3
 import texturedHeart3PrintCoverImg from '../assets/images/textured_heart_3print_set.jpg';
 import neutralValentine3PrintCoverImg from '../assets/images/neutral_valentine_3print_set.jpg';
 import texturedHeartEntrywayCoverImg from '../assets/images/textured_impasto_heart_entryway_trio.jpg';
+import neutralSafariNurseryCoverImg from '../assets/images/neutral_safari_nursery_3print_set.jpg';
 
 export type FilterCategory = 'all' | 'kitchen' | 'reset' | 'printables';
 
@@ -510,6 +511,37 @@ export const PRODUCTS: Product[] = [
       'Print 2: Cozy Lion Cub portrait in soft honey and clay tones',
       'Print 3: Playful Zebra illustration with neutral botanical accents',
       '5 scalable 300 DPI print ratios (instant digital download)',
+    ],
+  },
+  {
+    id: 'neutral-safari-nursery-trio',
+    slug: 'neutral-safari-nursery-trio',
+    title: 'Neutral Safari Nursery Wall Art Set of 3 | Minimalist Boho Giraffe, Lion & panda Prints',
+    description:
+      'Scandi folk-art safari nursery wall art set of 3 in warm alabaster, honey ochre, terracotta, and muted sage—includes 5 scalable 300 DPI frame ratios (4×6 up to 24×36 in) plus a print & framing guide.',
+    price: 4.99,
+    currency: 'USD',
+    image: neutralSafariNurseryCoverImg,
+    imageAlt:
+      'Neutral Safari Nursery Wall Art Set of 3 framed prints showing a minimalist boho giraffe, lion, and zebra in a cozy neutral nursery bedroom',
+    imageFit: 'cover',
+    imagePosition: 'object-[50%_58%]',
+    category: 'Printable Wall Art',
+    status: 'published',
+    gumroadUrl: 'https://starlithome.gumroad.com/l/julfln',
+    featured: true,
+    filterCategories: ['printables', 'reset'],
+    format: 'Set of 3 · 5 Ratios · 300 DPI',
+    highlights: [
+      'Scandi folk-art safari portraits for gender-neutral nurseries',
+      '5 scalable 300 DPI ratios (4×6 up to 24×36 in)',
+      'Includes complete print & framing guide',
+    ],
+    includedPages: [
+      'Print 1: Gentle Giraffe with botanical folk-art accents',
+      'Print 2: Friendly Lion in warm honey ochre & terracotta',
+      'Print 3: Playful Zebra in soft neutral & muted sage tones',
+      '5 scalable 300 DPI frame ratios (4×6 up to 24×36 in) + framing guide',
     ],
   },
 ];
