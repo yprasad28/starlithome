@@ -32,6 +32,7 @@ import neutralValentine3PrintCoverImg from '../assets/images/neutral_valentine_3
 import texturedHeartEntrywayCoverImg from '../assets/images/textured_impasto_heart_entryway_trio.jpg';
 import neutralSafariNurseryCoverImg from '../assets/images/neutral_safari_nursery_3print_set.jpg';
 import sageSafariNurseryCoverImg from '../assets/images/sage_safari_nursery_3print_set.jpg';
+import kitchenPantryInventoryCoverImg from '../assets/images/kitchen_pantry_inventory_kit.jpg';
 
 export type FilterCategory = 'all' | 'kitchen' | 'reset' | 'printables';
 
@@ -574,6 +575,38 @@ export const PRODUCTS: Product[] = [
       'Print 2: Gentle Lion on warm sand with tiny rainbow & clouds',
       'Print 3: Playful Zebra on soft taupe with neutral foliage',
       '5 scalable 300 DPI frame ratios (instant digital download)',
+    ],
+  },
+  {
+    id: 'kitchen-pantry-inventory-kit',
+    slug: 'kitchen-pantry-inventory-kit',
+    title: 'The Kitchen & Pantry Reset Kit | 4 Printable Inventory Templates',
+    description:
+      'Ink-friendly 20-minute kitchen audit system with 4 Master Inventory Templates (Spice, Pantry, Refrigerator, Freezer) plus a bonus Eat First & 20-Minute Reset Sheet in 5 printable sizes (US Letter, A4, 8×10, Half Letter, A5).',
+    price: 4.99,
+    currency: 'USD',
+    image: kitchenPantryInventoryCoverImg,
+    imageAlt:
+      'The Kitchen & Pantry Reset Kit showing four minimalist printed inventory templates for Spice, Pantry, Refrigerator, and Freezer on a wooden kitchen counter',
+    imageFit: 'cover',
+    imagePosition: 'object-center',
+    category: 'Kitchen Organization',
+    status: 'published',
+    gumroadUrl: 'https://starlithome.gumroad.com/l/bbvzxf',
+    featured: true,
+    filterCategories: ['kitchen', 'reset', 'printables'],
+    format: '4 Templates + Bonus · 5 Sizes · 300 DPI',
+    highlights: [
+      '4 Master Templates: Spice, Pantry, Fridge & Freezer',
+      'Bonus Eat First & 20-Minute Reset Sheet included',
+      '5 printable sizes: US Letter, A4, 8×10, Half Letter & A5',
+    ],
+    includedPages: [
+      'Template 1: Spice Inventory — track jars, freshness, and refills',
+      'Template 2: Pantry Inventory — organize dry goods, cans, and snacks',
+      'Template 3: Refrigerator Inventory — monitor fresh items before spoilage',
+      'Template 4: Freezer Inventory — track frozen meals, meats, and prep',
+      'Bonus Page: Eat First & 20-Minute Reset Sheet (5 PDF sizes included)',
     ],
   },
 ];
