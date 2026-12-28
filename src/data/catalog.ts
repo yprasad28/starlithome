@@ -33,6 +33,7 @@ import texturedHeartEntrywayCoverImg from '../assets/images/textured_impasto_hea
 import neutralSafariNurseryCoverImg from '../assets/images/neutral_safari_nursery_3print_set.jpg';
 import sageSafariNurseryCoverImg from '../assets/images/sage_safari_nursery_3print_set.jpg';
 import kitchenPantryInventoryCoverImg from '../assets/images/kitchen_pantry_inventory_kit.jpg';
+import stopWastingGroceriesCoverImg from '../assets/images/stop_wasting_groceries_reset_method.jpg';
 
 export type FilterCategory = 'all' | 'kitchen' | 'reset' | 'printables';
 
@@ -607,6 +608,38 @@ export const PRODUCTS: Product[] = [
       'Template 3: Refrigerator Inventory — monitor fresh items before spoilage',
       'Template 4: Freezer Inventory — track frozen meals, meats, and prep',
       'Bonus Page: Eat First & 20-Minute Reset Sheet (5 PDF sizes included)',
+    ],
+  },
+  {
+    id: 'stop-wasting-groceries-method',
+    slug: 'stop-wasting-groceries-method',
+    title: 'Stop Wasting Groceries: 20-Minute Kitchen & Pantry Reset Method',
+    description:
+      'A practical 20-minute 3-step kitchen audit system designed to stop duplicate buying and cut food waste—featuring 4 Master Inventory Templates (Spice, Pantry, Refrigerator, Freezer) plus a Bonus Eat First & 20-Minute Reset Sheet in 5 printable sizes.',
+    price: 4.99,
+    currency: 'USD',
+    image: stopWastingGroceriesCoverImg,
+    imageAlt:
+      'Stop Wasting Groceries 20-Minute Kitchen Reset visual guide showing Step 1 Audit and Inventory, Step 2 Check Fridge and Freezer, and Step 3 Calm Organized Kitchen with 4 printable templates',
+    imageFit: 'cover',
+    imagePosition: 'object-center',
+    category: 'Kitchen Organization',
+    status: 'published',
+    gumroadUrl: 'https://starlithome.gumroad.com/l/wublqg',
+    featured: true,
+    filterCategories: ['kitchen', 'reset', 'printables'],
+    format: '4 Templates + Bonus · 5 Sizes · 300 DPI',
+    highlights: [
+      '3-step 20-minute reset to stop duplicate grocery buys',
+      '4 Master Templates: Spice, Pantry, Fridge & Freezer',
+      'Bonus Eat First & Reset Sheet in 5 printable PDF sizes',
+    ],
+    includedPages: [
+      'Template 1: Spice Inventory — Need to Restock, Item, Expiration Date, Quantity & Notes',
+      'Template 2: Pantry Inventory — track dry goods, staples, and shelf stock',
+      'Template 3: Refrigerator Inventory — monitor fresh produce before spoilage',
+      'Template 4: Freezer Inventory — log frozen meals, meats, and prep',
+      'Bonus Page: Eat First & 20-Minute Reset Sheet (US Letter, A4, 8×10, Half Letter, A5)',
     ],
   },
 ];
