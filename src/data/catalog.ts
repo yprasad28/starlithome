@@ -36,6 +36,7 @@ import kitchenPantryInventoryCoverImg from '../assets/images/kitchen_pantry_inve
 import stopWastingGroceriesCoverImg from '../assets/images/stop_wasting_groceries_reset_method.jpg';
 import valentineLovebirdsPrintCoverImg from '../assets/images/valentine_lovebirds_oil_print.jpg';
 import duckGooseDuoRosePrintCoverImg from '../assets/images/duck_goose_duo_rose_print.jpg';
+import iLoveYouSoMuchHeartPrintCoverImg from '../assets/images/i_love_you_so_much_heart_print.jpg';
 
 export type FilterCategory = 'all' | 'kitchen' | 'reset' | 'printables';
 
@@ -698,6 +699,37 @@ export const PRODUCTS: Product[] = [
       'Playful impasto oil painting of duck & goose duo',
       '5 scalable 300 DPI ratios (2:3, 3:4, 4:5, ISO A1–A4, 11×14)',
       'Slate blue-gray, creamy white & bold red rose tones',
+    ],
+    includedPages: [
+      'Ratio 2:3 — prints 24×36, 20×30, 16×24, 12×18, or 8×12 in',
+      'Ratio 3:4 — prints 18×24, 15×20, 12×16, or 9×12 in',
+      'Ratio 4:5 — prints 24×30, 16×20, 12×15, 8×10, or 4×5 in',
+      'ISO A-Series (A1–A4) & Ratio 11:14 (11×14 in) + Framing Guide PDF',
+    ],
+  },
+  {
+    id: 'i-love-you-so-much-heart-print',
+    slug: 'i-love-you-so-much-heart-print',
+    title: 'I Love You So Much Heart Wall Art | Minimalist Hand-Lettered Valentine Printable (5 Ratios)',
+    description:
+      'Simple, tender, and timeless—a warm crimson dry-brush heart with delicate ivory cursive reading "i love you so much" on creamy alabaster paper. Delivered in 5 scalable 300 DPI ratios ready for brass, oak, or walnut frames.',
+    price: 2.99,
+    currency: 'USD',
+    image: iLoveYouSoMuchHeartPrintCoverImg,
+    imageAlt:
+      'Valentine Heart Wall Art Hand-Lettered Printable in a brushed brass frame showing a crimson heart with ivory script reading i love you so much above a wooden console',
+    imageFit: 'cover',
+    imagePosition: 'object-center',
+    category: 'Printable Wall Art',
+    status: 'published',
+    gumroadUrl: 'https://starlithome.gumroad.com/l/i-love-you-so-much-heart-print',
+    featured: true,
+    filterCategories: ['printables', 'reset'],
+    format: '5 Frame Ratios · 300 DPI · Instant ZIP/PDF',
+    highlights: [
+      'Minimalist crimson heart with hand-lettered ivory cursive',
+      '5 scalable 300 DPI ratios (2:3, 3:4, 4:5, ISO A1–A4, 11×14)',
+      'Warm alabaster backdrop for brass, oak & walnut frames',
     ],
     includedPages: [
       'Ratio 2:3 — prints 24×36, 20×30, 16×24, 12×18, or 8×12 in',
