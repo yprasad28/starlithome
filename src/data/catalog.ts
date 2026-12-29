@@ -34,6 +34,7 @@ import neutralSafariNurseryCoverImg from '../assets/images/neutral_safari_nurser
 import sageSafariNurseryCoverImg from '../assets/images/sage_safari_nursery_3print_set.jpg';
 import kitchenPantryInventoryCoverImg from '../assets/images/kitchen_pantry_inventory_kit.jpg';
 import stopWastingGroceriesCoverImg from '../assets/images/stop_wasting_groceries_reset_method.jpg';
+import valentineLovebirdsPrintCoverImg from '../assets/images/valentine_lovebirds_oil_print.jpg';
 
 export type FilterCategory = 'all' | 'kitchen' | 'reset' | 'printables';
 
@@ -640,6 +641,37 @@ export const PRODUCTS: Product[] = [
       'Template 3: Refrigerator Inventory — monitor fresh produce before spoilage',
       'Template 4: Freezer Inventory — log frozen meals, meats, and prep',
       'Bonus Page: Eat First & 20-Minute Reset Sheet (US Letter, A4, 8×10, Half Letter, A5)',
+    ],
+  },
+  {
+    id: 'valentine-lovebirds-oil-print',
+    slug: 'valentine-lovebirds-oil-print',
+    title: 'Romantic Duck Lovebirds Oil Painting Printable | Vintage Valentine Wall Art',
+    description:
+      'Bring a quiet, heirloom touch to Valentine’s Day and every season after. This vintage-inspired textured oil painting captures two white ducks sharing a dusty crimson rose against a muted sage-slate backdrop, packaged in 5 scalable 300 DPI print ratios.',
+    price: 2.99,
+    currency: 'USD',
+    image: valentineLovebirdsPrintCoverImg,
+    imageAlt:
+      'Valentine Lovebirds Textured Oil Printable framed in oak above a neutral wooden console with pale pink roses showing two white ducks holding a crimson rose',
+    imageFit: 'cover',
+    imagePosition: 'object-center',
+    category: 'Printable Wall Art',
+    status: 'published',
+    gumroadUrl: 'https://starlithome.gumroad.com/l/glmei',
+    featured: true,
+    filterCategories: ['printables', 'reset'],
+    format: '5 Frame Ratios · 300 DPI · Instant ZIP/PDF',
+    highlights: [
+      'Vintage impasto oil painting of two duck lovebirds',
+      '5 scalable 300 DPI ratios (2:3, 3:4, 4:5, ISO A1–A4, 11×14)',
+      'Warm cream, sage-slate & dusty rose heirloom tones',
+    ],
+    includedPages: [
+      'Ratio 2:3 — prints 24×36, 20×30, 16×24, 12×18, or 8×12 in',
+      'Ratio 3:4 — prints 18×24, 15×20, 12×16, or 9×12 in',
+      'Ratio 4:5 — prints 24×30, 16×20, 12×15, 8×10, or 4×5 in',
+      'ISO A-Series (A1–A4) & Ratio 11:14 (11×14 in) + Framing Guide PDF',
     ],
   },
 ];
