@@ -35,6 +35,7 @@ import sageSafariNurseryCoverImg from '../assets/images/sage_safari_nursery_3pri
 import kitchenPantryInventoryCoverImg from '../assets/images/kitchen_pantry_inventory_kit.jpg';
 import stopWastingGroceriesCoverImg from '../assets/images/stop_wasting_groceries_reset_method.jpg';
 import valentineLovebirdsPrintCoverImg from '../assets/images/valentine_lovebirds_oil_print.jpg';
+import duckGooseDuoRosePrintCoverImg from '../assets/images/duck_goose_duo_rose_print.jpg';
 
 export type FilterCategory = 'all' | 'kitchen' | 'reset' | 'printables';
 
@@ -666,6 +667,37 @@ export const PRODUCTS: Product[] = [
       'Vintage impasto oil painting of two duck lovebirds',
       '5 scalable 300 DPI ratios (2:3, 3:4, 4:5, ISO A1–A4, 11×14)',
       'Warm cream, sage-slate & dusty rose heirloom tones',
+    ],
+    includedPages: [
+      'Ratio 2:3 — prints 24×36, 20×30, 16×24, 12×18, or 8×12 in',
+      'Ratio 3:4 — prints 18×24, 15×20, 12×16, or 9×12 in',
+      'Ratio 4:5 — prints 24×30, 16×20, 12×15, 8×10, or 4×5 in',
+      'ISO A-Series (A1–A4) & Ratio 11:14 (11×14 in) + Framing Guide PDF',
+    ],
+  },
+  {
+    id: 'duck-goose-duo-rose-print',
+    slug: 'duck-goose-duo-rose-print',
+    title: 'Cute Duck & Goose Duo With Red Rose | Funny Romantic Valentine Printable Wall Art (5 Ratios)',
+    description:
+      'A playful, heirloom twist on Valentine’s wall art—two smiling white ducks peeking up from a calm slate blue-gray oil canvas while holding a fresh red rose. Includes 5 scalable 300 DPI print ratios plus a framing guide.',
+    price: 2.99,
+    currency: 'USD',
+    image: duckGooseDuoRosePrintCoverImg,
+    imageAlt:
+      'Duck and Goose Love Art Printable Oil Painting framed in wood above a console with a red rose showing two smiling ducks sharing a red rose on slate blue-gray',
+    imageFit: 'cover',
+    imagePosition: 'object-center',
+    category: 'Printable Wall Art',
+    status: 'published',
+    gumroadUrl: 'https://starlithome.gumroad.com/l/duck-goose-duo-rose-print',
+    featured: true,
+    filterCategories: ['printables', 'reset'],
+    format: '5 Frame Ratios · 300 DPI · Instant ZIP/PDF',
+    highlights: [
+      'Playful impasto oil painting of duck & goose duo',
+      '5 scalable 300 DPI ratios (2:3, 3:4, 4:5, ISO A1–A4, 11×14)',
+      'Slate blue-gray, creamy white & bold red rose tones',
     ],
     includedPages: [
       'Ratio 2:3 — prints 24×36, 20×30, 16×24, 12×18, or 8×12 in',
