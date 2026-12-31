@@ -37,6 +37,7 @@ import stopWastingGroceriesCoverImg from '../assets/images/stop_wasting_grocerie
 import valentineLovebirdsPrintCoverImg from '../assets/images/valentine_lovebirds_oil_print.jpg';
 import duckGooseDuoRosePrintCoverImg from '../assets/images/duck_goose_duo_rose_print.jpg';
 import iLoveYouSoMuchHeartPrintCoverImg from '../assets/images/i_love_you_so_much_heart_print.jpg';
+import blushBurgundyTriptychCoverImg from '../assets/images/blush_burgundy_valentine_triptych.jpg';
 
 export type FilterCategory = 'all' | 'kitchen' | 'reset' | 'printables';
 
@@ -736,6 +737,37 @@ export const PRODUCTS: Product[] = [
       'Ratio 3:4 — prints 18×24, 15×20, 12×16, or 9×12 in',
       'Ratio 4:5 — prints 24×30, 16×20, 12×15, 8×10, or 4×5 in',
       'ISO A-Series (A1–A4) & Ratio 11:14 (11×14 in) + Framing Guide PDF',
+    ],
+  },
+  {
+    id: 'blush-burgundy-valentine-triptych',
+    slug: 'blush-burgundy-valentine-triptych',
+    title: 'Blush & Burgundy Valentine Triptych | Set of 3 Romantic Quote Prints (5 Ratios)',
+    description:
+      'An effortless 3-piece gallery wall made to celebrate quiet, lasting love—designed in muted dusty rose-blush, antique oatmeal parchment, and deep oxblood burgundy across 5 scalable 300 DPI print ratios.',
+    price: 5.99,
+    currency: 'USD',
+    image: blushBurgundyTriptychCoverImg,
+    imageAlt:
+      'Valentine Gallery Wall Set of 3 Printable Quote Prints framed side by side reading my heart always yours, STILL CHOOSING you, and you feel like home',
+    imageFit: 'cover',
+    imagePosition: 'object-center',
+    category: 'Printable Wall Art',
+    status: 'published',
+    gumroadUrl: 'https://starlithome.gumroad.com/l/blush-burgundy-valentine-triptych',
+    featured: true,
+    filterCategories: ['printables', 'reset'],
+    format: 'Set of 3 Prints · 5 Ratios · 300 DPI',
+    highlights: [
+      'Set of 3 quote prints: My Heart, Still Choosing You & Home',
+      'Dusty blush, oatmeal parchment & deep oxblood palette',
+      '5 scalable 300 DPI ratios (2:3, 3:4, 4:5, ISO A1–A4, 11×14)',
+    ],
+    includedPages: [
+      'Print 1: "my heart, always yours" — burgundy script on blush & alabaster stripes',
+      'Print 2: "STILL CHOOSING you" — scalloped postage border on oatmeal parchment',
+      'Print 3: "you feel like home" — textured oxblood heart on dusty blush stripes',
+      '5 vertical 300 DPI ratios (2:3, 3:4, 4:5, ISO A1–A4, 11:14) + Framing Guide PDF',
     ],
   },
 ];
