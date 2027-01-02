@@ -5,9 +5,8 @@ export const SITE_CONFIG = {
   pinterestHandle: '@starlithomehaven',
   pinterestUrl: 'https://www.pinterest.com/starlithomehaven/',
   siteUrl: 'https://starlithome.pages.dev',
-  // Placeholder contact email — replace with your live inbox before publishing widely.
-  contactEmail: 'hello@starlithome.com',
-  contactEmailIsPlaceholder: true,
+  contactEmail: 'tiblockspot@gmail.com',
+  contactEmailIsPlaceholder: false,
   amazonDisclosureExact: 'As an Amazon Associate I earn from qualifying purchases.',
   amazonDisclosureInline:
     'As an Amazon Associate I earn from qualifying purchases. Starlit Home participates in the Amazon Services LLC Associates Program; links below lead to third-party listings on Amazon at zero extra cost to you.',
