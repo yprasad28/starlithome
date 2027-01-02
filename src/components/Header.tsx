@@ -1,12 +1,15 @@
-import { useState } from 'react';
+import { useState, type MouseEvent } from 'react';
 import { Menu, X } from 'lucide-react';
+import type { AppRoute } from '../App';
 import type { FilterCategory } from '../data/catalog';
 
 interface HeaderProps {
+  activePage: AppRoute['page'];
   onSelectCategory: (category: FilterCategory, targetId?: string) => void;
+  onNavigate: (path: string, hashTargetId?: string) => void;
 }
 
-export function Header({ onSelectCategory }: HeaderProps) {
+export function Header({ activePage, onSelectCategory, onNavigate }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleNavClick = (category: FilterCategory, targetId: string) => {
@@ -14,12 +17,22 @@ export function Header({ onSelectCategory }: HeaderProps) {
     onSelectCategory(category, targetId);
   };
 
+  const handleRouteClick = (path: string) => (event: MouseEvent<HTMLAnchorElement>) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    setMobileMenuOpen(false);
+    onNavigate(path);
+  };
+
+  const isGuidesActive = activePage === 'guides' || activePage === 'guide-article';
+
   return (
     <header className="sticky top-0 z-50 border-b border-[#1F2421]/10 bg-[#FAF8F5]/90 backdrop-blur-md">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:h-16 sm:px-6 lg:gap-8 lg:px-8">
         {/* Left: Brand Logo Lockup */}
         <a
-          href="#top"
+          href="/"
+          onClick={handleRouteClick('/')}
           className="flex shrink-0 items-baseline gap-2.5 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2D4F3E]"
           aria-label="Starlit Home — Curated Cozy Living"
         >
@@ -31,7 +44,7 @@ export function Header({ onSelectCategory }: HeaderProps) {
           </span>
         </a>
 
-        {/* Right: Desktop Smooth-Scroll Links + Pill CTA */}
+        {/* Right: Desktop Smooth-Scroll Links + Guides + Pill CTA */}
         <div className="flex shrink-0 items-center gap-5 lg:gap-7">
           <nav
             aria-label="Primary navigation"
@@ -58,6 +71,16 @@ export function Header({ onSelectCategory }: HeaderProps) {
             >
               Printable Wall Art
             </button>
+            <a
+              href="/guides"
+              onClick={handleRouteClick('/guides')}
+              aria-current={isGuidesActive ? 'page' : undefined}
+              className={`whitespace-nowrap text-sm font-medium underline-offset-4 transition-colors duration-150 hover:text-[#1F2421] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2D4F3E] ${
+                isGuidesActive ? 'font-semibold text-[#2D4F3E] underline' : 'text-[#1F2421]/75'
+              }`}
+            >
+              Guides
+            </a>
           </nav>
 
           <button
@@ -111,6 +134,14 @@ export function Header({ onSelectCategory }: HeaderProps) {
               <span>Printable Wall Art</span>
               <span className="text-xs text-[#1F2421]/50">→</span>
             </button>
+            <a
+              href="/guides"
+              onClick={handleRouteClick('/guides')}
+              className="flex min-h-[44px] w-full items-center justify-between rounded-md px-3 text-left text-sm font-medium text-[#1F2421] hover:bg-[#EFECE6]"
+            >
+              <span>Guides</span>
+              <span className="text-xs text-[#1F2421]/50">→</span>
+            </a>
           </div>
         </nav>
       )}

@@ -9,6 +9,7 @@ import {
   type PhysicalPick,
   type Product,
 } from '../data/catalog';
+import { SITE_CONFIG } from '../data/site';
 import { CopyPinLinkButton } from './CopyPinLinkButton';
 import {
   ProductCover,
@@ -100,11 +101,14 @@ function PhysicalPickCard({
             href={pick.affiliateUrl}
             target="_blank"
             rel="noopener noreferrer sponsored"
-            aria-label={`View ${pick.title} on Amazon (opens in a new tab)`}
+            aria-label={`View ${pick.title} on Amazon (paid link, opens in a new tab)`}
             className="mt-3.5 inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-[#2D4F3E] px-4 py-2.5 text-sm font-semibold text-[#FAF8F5] transition-colors duration-150 hover:bg-[#233F31] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D4F3E]"
           >
             <span>View on Amazon →</span>
           </a>
+          <p className="mt-1.5 text-center text-[11px] font-medium text-[#1F2421]/60">
+            (paid link)
+          </p>
         </div>
       </div>
     </article>
@@ -218,14 +222,14 @@ function PinSpotlightBanner({
                 href={physicalMatch.affiliateUrl}
                 target="_blank"
                 rel="noopener noreferrer sponsored"
-                aria-label={`View ${physicalMatch.title} on Amazon (opens in a new tab)`}
+                aria-label={`View ${physicalMatch.title} on Amazon (paid link, opens in a new tab)`}
                 className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#2D4F3E] px-6 py-3 text-sm font-semibold text-[#FAF8F5] shadow-sm transition-colors duration-150 hover:bg-[#233F31] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D4F3E] sm:w-auto sm:text-[15px]"
               >
                 <span>View on Amazon →</span>
                 <ExternalLink className="h-4 w-4 opacity-85" aria-hidden="true" />
               </a>
-              <span className="text-xs text-[#1F2421]/65">
-                Affiliate link · Third-party listing on Amazon
+              <span className="text-xs font-medium text-[#1F2421]/65">
+                (paid link) · Third-party listing on Amazon
               </span>
             </div>
           </div>
@@ -435,12 +439,10 @@ export function ProductShowcase({
             </div>
 
             {/* Inline Affiliate Disclosure Near Outbound Recommendations */}
-            <div className="mt-4 flex items-start gap-2.5 rounded-lg border border-[#1F2421]/10 bg-[#EFECE6]/75 px-3.5 py-2.5 text-xs leading-relaxed text-[#1F2421]/75">
+            <div className="mt-4 flex items-start gap-2.5 rounded-lg border border-[#1F2421]/10 bg-[#EFECE6]/75 px-3.5 py-2.5 text-xs leading-relaxed text-[#1F2421]/80">
               <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#2D4F3E]" aria-hidden="true" />
               <p>
-                Affiliate note: Links below lead to third-party listings on Amazon. As an Amazon
-                Associate, Starlit Home may earn a small commission from qualifying purchases at no
-                extra cost to you.
+                <strong>Affiliate Disclosure:</strong> {SITE_CONFIG.amazonDisclosureInline}
               </p>
             </div>
 

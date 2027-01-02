@@ -523,7 +523,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 'neutral-safari-nursery-trio',
     slug: 'neutral-safari-nursery-trio',
-    title: 'Neutral Safari Nursery Wall Art Set of 3 | Minimalist Boho Giraffe, Lion & panda Prints',
+    title: 'Neutral Safari Nursery Wall Art Set of 3 | Minimalist Boho Giraffe, Lion & Zebra Prints',
     description:
       'Scandi folk-art safari nursery wall art set of 3 in warm alabaster, honey ochre, terracotta, and muted sage—includes 5 scalable 300 DPI frame ratios (4×6 up to 24×36 in) plus a print & framing guide.',
     price: 4.99,
